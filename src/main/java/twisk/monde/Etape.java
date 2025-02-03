@@ -29,17 +29,18 @@ public abstract class Etape implements Iterable<Etape> {
         return genstionaireEtape.nbEtapes();
     }
 
-    public abstract boolean estUneActivite(){
+    public  boolean estUneActivite(){
         return false ;
     }
 
-    public abstract boolean estUnGuichet(){
+    public boolean estUnGuichet(){
         return false ;
     }
 
     public Iterator<Etape> iterator(){
        return genstionaireEtape.iterator();
     }
+
 
 
 }

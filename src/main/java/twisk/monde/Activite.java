@@ -12,4 +12,9 @@ public class Activite extends Etape{
         this.temps = t ;
         this.ecartTemps = e ;
     }
+
+    public boolean estUneActivite(){
+        return true ;
+    }
+
 }

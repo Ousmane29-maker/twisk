@@ -10,4 +10,9 @@ public class Guichet extends Etape{
         super(nom);
         this.nbJetons = nb ;
     }
+
+    @Override
+    public boolean estUnGuichet() {
+        return true ;
+    }
 }
