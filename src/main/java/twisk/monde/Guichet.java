@@ -11,6 +11,16 @@ public class Guichet extends Etape{
         this.nbJetons = nb ;
     }
 
+    public int getNbJetons() {
+
+        return nbJetons;
+    }
+
+    public void setNbJetons(int nbJetons) {
+
+        this.nbJetons = nbJetons;
+    }
+
     @Override
     public boolean estUnGuichet() {
         return true ;

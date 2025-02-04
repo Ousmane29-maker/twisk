@@ -13,6 +13,26 @@ public class Activite extends Etape{
         this.ecartTemps = e ;
     }
 
+    public int getTemps() {
+
+        return temps;
+    }
+
+    public int getEcartTemps() {
+
+        return ecartTemps;
+    }
+
+    public void setTemps(int temps) {
+
+        this.temps = temps;
+    }
+
+    public void setEcartTemps(int ecartTemps) {
+
+        this.ecartTemps = ecartTemps;
+    }
+
     public boolean estUneActivite(){
         return true ;
     }
