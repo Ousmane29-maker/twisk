@@ -18,7 +18,7 @@ public abstract class Etape implements Iterable<Etape> {
         return nom;
     }
 
-    public void ajouterSuccesseur(Etape e){
+    public void ajouterSuccesseur(Etape ... e){
 
         genstionaireEtape.ajouter(e);
 
