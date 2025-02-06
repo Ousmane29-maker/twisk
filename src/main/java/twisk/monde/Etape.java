@@ -1,15 +1,20 @@
 package twisk.monde;
 
+import twisk.outils.FabriqueNumero;
+
 import java.util.Iterator;
 
 public abstract class Etape implements Iterable<Etape> {
     protected String nom ;
     protected GestionnaireEtapes lesEtapes;
+
+    protected int numEtape ;
     public Etape(String nom){
 
         this.nom = nom;
 
         this.lesEtapes = new GestionnaireEtapes();
+        this.numEtape = FabriqueNumero.getInstance().getNumeroEtape();
 
     }
 

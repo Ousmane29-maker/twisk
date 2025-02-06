@@ -13,8 +13,6 @@ public class Monde implements Iterable<Etape>{
         this.lesEtapes = new GestionnaireEtapes();
         this.entree = new SasEntree();
         this.sortie = new SasSortie();
-        ajouter(entree,sortie);
-
     }
 
     public void aCommeEntree(Etape...etapes){
@@ -30,7 +28,7 @@ public class Monde implements Iterable<Etape>{
 
         for(Etape etape: etapes){
 
-            sortie.ajouterSuccesseur(etape);
+            etape.ajouterSuccesseur(sortie);
         }
 
     }
@@ -47,7 +45,7 @@ public class Monde implements Iterable<Etape>{
 
     }
 
-    public int nbGuichet(){
+    public int nbGuichets(){
 
         int count = 0;
         for(Etape etape: lesEtapes){
@@ -64,5 +62,9 @@ public class Monde implements Iterable<Etape>{
 
         return lesEtapes.iterator();
 
+    }
+
+    public SasEntree getEntree() {
+        return entree ;
     }
 }

@@ -1,7 +1,11 @@
 package twisk.monde;
 
+import twisk.outils.FabriqueNumero;
+
 public class Guichet extends Etape{
     private int nbJetons ;
+
+    private int numSemaphore ;
     public Guichet(String nom) {
         super(nom);
     }
@@ -9,6 +13,7 @@ public class Guichet extends Etape{
     public Guichet(String nom, int nb){
         super(nom);
         this.nbJetons = nb ;
+        this.numSemaphore = FabriqueNumero.getInstance().getNumeroSemaphore();
     }
 
     public int getNbJetons() {
