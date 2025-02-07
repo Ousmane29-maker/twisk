@@ -30,4 +30,8 @@ public class Guichet extends Etape{
     public boolean estUnGuichet() {
         return true ;
     }
+
+    public String toString(){
+        return super.toString()+"Nombre de jetons: " + nbJetons;
+    }
 }

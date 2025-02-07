@@ -67,4 +67,17 @@ public class Monde implements Iterable<Etape>{
     public SasEntree getEntree() {
         return entree ;
     }
+
+    public String toString(){
+        //afficher tous les etapes
+        StringBuilder sc = new StringBuilder();
+        sc.append("Etapes: ");
+        for(Etape etape: lesEtapes){
+            sc.append(etape.toString());
+        }
+        //afficher entree et sortie
+        sc.append("Entree: ").append(entree.getNom());
+        sc.append("Sortie: ").append(sortie.getNom());
+        return sc.toString();
+    }
 }

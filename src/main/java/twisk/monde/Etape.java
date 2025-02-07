@@ -6,14 +6,13 @@ import java.util.Iterator;
 
 public abstract class Etape implements Iterable<Etape> {
     protected String nom ;
-    protected GestionnaireEtapes lesEtapes;
-
+    protected GestionnaireEtapes gestionnaireEtapes;
     protected int numEtape ;
     public Etape(String nom){
 
         this.nom = nom;
 
-        this.lesEtapes = new GestionnaireEtapes();
+        this.gestionnaireEtapes = new GestionnaireEtapes();
         this.numEtape = FabriqueNumero.getInstance().getNumeroEtape();
 
     }
@@ -25,13 +24,14 @@ public abstract class Etape implements Iterable<Etape> {
 
     public void ajouterSuccesseur(Etape ... e){
 
-        lesEtapes.ajouter(e);
+        gestionnaireEtapes.ajouter(e);
 
     }
 
+
     public int nbSuccesseurs(){
 
-        return lesEtapes.nbEtapes();
+        return gestionnaireEtapes.nbEtapes();
     }
 
     public  boolean estUneActivite(){
@@ -42,8 +42,26 @@ public abstract class Etape implements Iterable<Etape> {
         return false ;
     }
 
+   public String toString(){
+        StringBuilder sc = new StringBuilder();
+        sc.append("Etapes: ").append(nom);
+        if(this.estUnGuichet()){
+            sc.append("Activité");
+        }
+        else{
+            sc.append("Guichet");
+        }
+        sc.append("Successeurs: ");
+        Iterator<Etape> it = gestionnaireEtapes.iterator();
+        while(it.hasNext()){
+            sc.append(it.next().getNom()).append(" ");
+        }
+        return sc.toString();
+
+   }
+
     public Iterator<Etape> iterator(){
-       return lesEtapes.iterator();
+       return gestionnaireEtapes.iterator();
     }
 
 
