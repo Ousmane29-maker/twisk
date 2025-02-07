@@ -42,23 +42,20 @@ public abstract class Etape implements Iterable<Etape> {
         return false ;
     }
 
-   public String toString(){
+    @Override
+    public String toString() {
         StringBuilder sc = new StringBuilder();
-        sc.append("Etapes: ").append(nom);
-        if(this.estUnGuichet()){
-            sc.append("Activité");
+        sc.append(nom).append(" : ").append(nbSuccesseurs()).append(" successeur");
+        if (nbSuccesseurs() > 1) {
+            sc.append("s");
         }
-        else{
-            sc.append("Guichet");
-        }
-        sc.append("Successeurs: ");
-        Iterator<Etape> it = gestionnaireEtapes.iterator();
-        while(it.hasNext()){
-            sc.append(it.next().getNom()).append(" ");
+        sc.append(" - ");
+        for (Etape successeurs : gestionnaireEtapes) {
+            sc.append(successeurs.getNom()).append(" ");
         }
         return sc.toString();
+    }
 
-   }
 
     public Iterator<Etape> iterator(){
        return gestionnaireEtapes.iterator();
