@@ -51,8 +51,12 @@ public abstract class Etape implements Iterable<Etape> {
         }
         sc.append(" - ");
         for (Etape successeurs : gestionnaireEtapes) {
-            sc.append(successeurs.getNom()).append(" ");
+            sc.append(successeurs.getNom()).append(", ");
         }
+        if(nbSuccesseurs() > 0){
+            sc.deleteCharAt(sc.length() -2 ); //supprimer la derniere virgule
+        }
+        sc.append("\n") ;
         return sc.toString();
     }
 

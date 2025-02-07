@@ -5,6 +5,8 @@ public class Activite extends Etape{
     private int ecartTemps ;
     public Activite(String nom) {
         super(nom);
+        this.temps = 0;
+        this.ecartTemps = 0 ;
     }
 
     public Activite(String nom, int t, int e){
@@ -38,9 +40,8 @@ public class Activite extends Etape{
     }
 
     public String toString(){
-
-        return super.toString()+"Temps: " + temps + "," + "EcartTemps: " + ecartTemps;
-
+       return  nom + " (t = "+temps+  ", e = "+ecartTemps +") : " + super.toString();
     }
+
 
 }
