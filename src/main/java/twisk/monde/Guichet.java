@@ -8,6 +8,7 @@ public class Guichet extends Etape{
     private int numSemaphore ;
     public Guichet(String nom) {
         super(nom);
+        nbJetons = 0;
     }
 
     public Guichet(String nom, int nb){
@@ -32,6 +33,8 @@ public class Guichet extends Etape{
     }
 
     public String toString(){
-        return super.toString()+"Nombre de jetons: " + nbJetons;
+        return nom + " (nbJ = "+nbJetons+") : " + super.toString();
     }
+
+
 }
