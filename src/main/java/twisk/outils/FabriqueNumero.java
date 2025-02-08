@@ -16,12 +16,13 @@ public class FabriqueNumero {
     }
 
     public int getNumeroEtape(){
-        return ++cptEtape ;
+        return cptEtape++ ;
 
     }
 
+
     public int getNumeroSemaphore(){
-        return ++cptSemaphore ;
+        return cptSemaphore++ ;
     }
 
     public void reset(){

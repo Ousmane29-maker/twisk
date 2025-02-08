@@ -4,7 +4,6 @@ import twisk.outils.FabriqueNumero;
 
 public class Guichet extends Etape{
     private int nbJetons ;
-
     private int numSemaphore ;
     public Guichet(String nom) {
         super(nom);
@@ -20,6 +19,11 @@ public class Guichet extends Etape{
     public int getNbJetons() {
 
         return nbJetons;
+    }
+
+    public int getNumSemaphore(){
+
+        return numSemaphore;
     }
 
     public void setNbJetons(int nbJetons) {

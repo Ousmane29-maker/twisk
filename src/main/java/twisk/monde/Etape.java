@@ -11,7 +11,6 @@ public abstract class Etape implements Iterable<Etape> {
     public Etape(String nom){
 
         this.nom = nom;
-
         this.gestionnaireEtapes = new GestionnaireEtapes();
         this.numEtape = FabriqueNumero.getInstance().getNumeroEtape();
 
@@ -20,6 +19,11 @@ public abstract class Etape implements Iterable<Etape> {
     public String getNom() {
 
         return nom;
+    }
+
+    public int getNumEtape(){
+
+        return numEtape;
     }
 
     public void ajouterSuccesseur(Etape ... e){

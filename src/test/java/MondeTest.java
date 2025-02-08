@@ -74,18 +74,5 @@ public class MondeTest {
 
     }
 
-    @Test
-    public void testToString(){
-        Monde monde = new Monde();
-        Activite baladeZoo = new Activite("balade au Zoo", 10, 2);
-        Guichet guichet = new Guichet("acces au toboggan", 2);
-        Activite toboggan = new Activite("toboggan", 20, 5);
-        monde.aCommeEntree(baladeZoo);
-        monde.aCommeSortie(toboggan);
-        baladeZoo.ajouterSuccesseur(guichet);
-        guichet.ajouterSuccesseur(toboggan);
-        System.out.println(monde.toString());
-
-    }
 
 }
