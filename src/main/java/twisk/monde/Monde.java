@@ -74,6 +74,8 @@ public class Monde implements Iterable<Etape>{
     @Override
     public String toString() {
         StringBuilder sc = new StringBuilder();
+        sc.append(entree.toString()).append("\n");
+        sc.append(sortie.toString());
         for (Etape e : lesEtapes) {
             sc.append(e.toString()).append("\n");
         }
