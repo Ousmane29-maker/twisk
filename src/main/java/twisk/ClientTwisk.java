@@ -15,17 +15,17 @@ public class ClientTwisk {
     private static void testMonde2() {
 
         Monde monde = new Monde();
-        Guichet accueil = new Guichet("Accueil administratif", 10);
-        Activite salle_attente = new Activite("Salle d'attente", 12,4);
-        Activite consultation = new Activite("Consultation avec un médecin", 7,2);
-        Guichet secretariat = new Guichet("Passage au secrétariat médical", 6);
-        Activite prise_de_sang = new Activite("Prise de sang",12,5);
-        Activite radiographie = new Activite("Radiographie", 15,2);
-        Activite attente_resultats = new Activite("Salle d'attente des résultats", 8,2);
-        Activite diagnostic = new Activite("Diagnostic et explication au patient", 11,5);
-        Guichet pharmacie = new Guichet("Pharmacie", 5);
-        Guichet paiement = new Guichet("Facturation et paiement", 5);
-        Activite sortie_sans_cons = new Activite("Sortie sans consultation");
+        Etape accueil = new Guichet("Accueil administratif", 10);
+        Etape salle_attente = new ActiviteRestreinte("Salle d'attente", 12,4);
+        Etape consultation = new Activite("Consultation avec un médecin", 7,2);
+        Etape secretariat = new Guichet("Passage au secrétariat médical", 6);
+        Etape prise_de_sang = new Activite("Prise de sang",12,5);
+        Etape radiographie = new Activite("Radiographie", 15,2);
+        Etape attente_resultats = new Activite("Salle d'attente des résultats", 8,2);
+        Etape diagnostic = new Activite("Diagnostic et explication au patient", 11,5);
+        Etape pharmacie = new Guichet("Pharmacie", 5);
+        Etape paiement = new ActiviteRestreinte( "Facturation et paiement", 5,2);
+        Etape sortie_sans_cons = new ActiviteRestreinte("Sortie sans consultation");
 
         monde.ajouter(accueil,salle_attente,consultation,secretariat,prise_de_sang,radiographie,
                 attente_resultats,diagnostic,pharmacie,paiement,sortie_sans_cons);
