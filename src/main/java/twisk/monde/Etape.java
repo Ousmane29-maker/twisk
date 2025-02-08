@@ -49,15 +49,19 @@ public abstract class Etape implements Iterable<Etape> {
     @Override
     public String toString() {
         StringBuilder sc = new StringBuilder();
-        sc.append(nom).append(" : ").append(nbSuccesseurs()).append(" successeur");
+        sc.append(nbSuccesseurs()).append(" successeur");
         if (nbSuccesseurs() > 1) {
             sc.append("s");
         }
         sc.append(" - ");
-        for (Etape successeurs : gestionnaireEtapes) {
-            sc.append(successeurs.getNom()).append(" ");
+        for (Etape successeur : gestionnaireEtapes) {
+            sc.append(successeur.getNom()).append(", ");
         }
-        sc.append("\n");
+        if(nbSuccesseurs() > 0){
+            sc.deleteCharAt(sc.length() -2 ); //supprimer la derniere virgule
+        }
+        sc.append("\n") ;
+
         return sc.toString();
     }
 

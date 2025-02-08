@@ -18,9 +18,7 @@ public class Monde implements Iterable<Etape>{
     public void aCommeEntree(Etape...etapes){
 
         for(Etape etape: etapes){
-
             entree.ajouterSuccesseur(etape);
-            ajouter(etape);
         }
 
     }
@@ -28,9 +26,7 @@ public class Monde implements Iterable<Etape>{
     public void aCommeSortie(Etape...etapes){
 
         for(Etape etape: etapes){
-
             etape.ajouterSuccesseur(sortie);
-            ajouter(etape);
         }
 
     }
@@ -74,12 +70,14 @@ public class Monde implements Iterable<Etape>{
     @Override
     public String toString() {
         StringBuilder sc = new StringBuilder();
-        sc.append(entree.toString()).append("\n");
+        sc.append(entree.toString());
         sc.append(sortie.toString());
         for (Etape e : lesEtapes) {
-            sc.append(e.toString()).append("\n");
+            sc.append(e.toString());
         }
         return sc.toString();
     }
+
+
 
 }

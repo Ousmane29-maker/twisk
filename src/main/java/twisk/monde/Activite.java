@@ -38,9 +38,7 @@ public class Activite extends Etape{
     }
 
     public String toString(){
-
-        return super.toString()+"Temps: " + temps + "," + "EcartTemps: " + ecartTemps+"\n";
-
+        return  nom + " (t = "+temps+  ", e = "+ecartTemps +") : " + super.toString();
     }
 
 }
