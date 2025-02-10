@@ -13,6 +13,7 @@ public class Monde implements Iterable<Etape>{
         this.lesEtapes = new GestionnaireEtapes();
         this.entree = new SasEntree();
         this.sortie = new SasSortie();
+        ajouter(entree,sortie);
     }
 
     public void aCommeEntree(Etape...etapes){
@@ -70,8 +71,6 @@ public class Monde implements Iterable<Etape>{
     @Override
     public String toString() {
         StringBuilder sc = new StringBuilder();
-        sc.append(entree.toString());
-        sc.append(sortie.toString());
         for (Etape e : lesEtapes) {
             sc.append(e.toString());
         }

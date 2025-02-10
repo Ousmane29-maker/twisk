@@ -46,13 +46,13 @@ public class MondeTest {
         Etape activite_1 = new Activite("Act1");
         Etape guichet_1 = new Guichet("Gui1");
         Etape guichet_2 = new Guichet("Gui2");
-        assertTrue(monde.nbEtapes() == 0);
+        assertTrue(monde.nbEtapes() == 2);
 
         monde.ajouter(activite_1);
-        assertTrue(monde.nbEtapes() == 1);
+        assertTrue(monde.nbEtapes() == 3);
 
         monde.ajouter(guichet_1, guichet_2);
-        assertTrue(monde.nbEtapes() == 3);
+        assertTrue(monde.nbEtapes() == 5);
 
     }
 

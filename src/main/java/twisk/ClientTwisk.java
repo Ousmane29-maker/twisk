@@ -46,20 +46,6 @@ public class ClientTwisk {
         Simulation simulation = new Simulation();
         simulation.simuler(monde);
 
-//        Accueil administratif (Guichet) →
-//        Salle d'attente (Activité) →
-//        Consultation avec un médecin (Activité) →
-//        Passage au secrétariat médical pour examens (Guichet) →
-//        Prise de sang au laboratoire (Activité) →
-//        Radiographie (Activité) →
-//        Salle d'attente des résultats (Activité) →
-//        Analyse des résultats par un médecin (Activité) →
-//        Diagnostic et explication au patient (Activité) →
-//        Pharmacie de l'hôpital pour médicaments (Guichet) →
-//        Traitement ou soins infirmiers (Activité) →
-//        Facturation et paiement (Guichet) →
-//        Sortie (Fin du parcours)
-
     }
 
     public static void testMonde1(){
