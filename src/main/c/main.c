@@ -40,7 +40,7 @@ int main(int argc, char** argv) {
                   }
               }
               printf("\n");
-               if(i == 2 && nb_client_actuel == NB_CLIENTS){ // conditon d'arrets
+               if(i == NB_ETAPES - 1 && nb_client_actuel == NB_CLIENTS){ // conditon d'arrets
                    stop = 1 ;
                }
           }
