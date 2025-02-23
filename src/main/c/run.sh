@@ -10,3 +10,4 @@ make main
 # Exécution du main
 echo "Exécution du main..."
 ./main
+
