@@ -1,12 +1,13 @@
 #include "../ressources/codeC/def.h"
 
-#define NB_ETAPES 3
-#define NB_GUICHETS 0
+#define NB_ETAPES 7
+#define NB_GUICHETS 2
 #define NB_CLIENTS 6
 
 
 int main(int argc, char** argv) {
-  int* tab_num_processus = start_simulation(NB_ETAPES, NB_GUICHETS, NB_CLIENTS, NULL) ;
+  int tab_Jetons[2] = {2, 3};
+  int* tab_num_processus = start_simulation(NB_ETAPES, NB_GUICHETS, NB_CLIENTS, tab_Jetons) ;
 
   // Affichage des numéros des clients
   printf("Les clients : ");
