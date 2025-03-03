@@ -8,6 +8,7 @@ public class Simulation {
     }
     public void simuler(Monde monde){
         System.out.println(monde.toString());
+        System.out.println(monde.toC()); // affichage du toC de monde.
     }
 
 }

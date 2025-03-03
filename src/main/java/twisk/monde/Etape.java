@@ -21,6 +21,7 @@ public abstract class Etape implements Iterable<Etape> {
         return nom;
     }
 
+
     public int getNumEtape(){
 
         return numEtape;
@@ -71,6 +72,7 @@ public abstract class Etape implements Iterable<Etape> {
     }
 
     public abstract String toC();
+
 
 
 
