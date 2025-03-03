@@ -63,6 +63,8 @@ public abstract class Etape implements Iterable<Etape> {
         }
         sc.append("\n") ;
 
+        //
+
         return sc.toString();
     }
 
@@ -72,6 +74,8 @@ public abstract class Etape implements Iterable<Etape> {
     }
 
     public abstract String toC();
+
+
 
 
 

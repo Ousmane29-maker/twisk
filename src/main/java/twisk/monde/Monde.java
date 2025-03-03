@@ -78,7 +78,7 @@ public class Monde implements Iterable<Etape>{
     }
 
     public String toC(){
-
+        //
         StringBuilder sc = new StringBuilder();
         //header dans C
         sc.append("#include <stdio.h>\n");
