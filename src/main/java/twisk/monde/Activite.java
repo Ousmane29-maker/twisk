@@ -41,4 +41,19 @@ public class Activite extends Etape{
         return  nom + " (t = "+temps+  ", e = "+ecartTemps +") : " + super.toString();
     }
 
+    public String toC(){
+
+        StringBuilder sc = new StringBuilder();
+        sc.append("delai(").append(getTemps()).append(",").append(getEcartTemps()).append(");\n");
+        sc.append("transfert(").
+                append(numEtape).append(",")
+                .append(gestionnaireEtapes.getEtape(0).numEtape())
+                .append(");\n");
+        sc.append(gestionnaireEtapes.getEtape(0).toC());
+
+        return sc.toString();
+
+
+    }
+
 }

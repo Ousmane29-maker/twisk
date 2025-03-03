@@ -5,4 +5,6 @@ public class SasEntree extends Activite{
         super("entrée");
     }
 
+
+
 }

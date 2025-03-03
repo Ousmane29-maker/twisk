@@ -77,6 +77,26 @@ public class Monde implements Iterable<Etape>{
         return sc.toString();
     }
 
+    public String toC(){
+
+        StringBuilder sc = new StringBuilder();
+        //header dans C
+        sc.append("#include <stdio.h>\n");
+        sc.append("#include ../ressources/codeC/def.h\n");
+
+        //body
+        sc.append("void simulation(int ids){ \n");
+        if(entree!= null){
+            sc.append(entree.toC());
+        }
+
+        //fin
+        sc.append("}\n");
+
+        return sc.toString();
+
+    }
+
 
 
 }

@@ -70,6 +70,8 @@ public abstract class Etape implements Iterable<Etape> {
        return gestionnaireEtapes.iterator();
     }
 
+    public abstract String toC();
+
 
 
 }
