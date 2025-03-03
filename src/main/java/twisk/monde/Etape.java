@@ -21,6 +21,7 @@ public abstract class Etape implements Iterable<Etape> {
         return nom;
     }
 
+
     public int getNumEtape(){
 
         return numEtape;
@@ -69,6 +70,7 @@ public abstract class Etape implements Iterable<Etape> {
     public Iterator<Etape> iterator(){
        return gestionnaireEtapes.iterator();
     }
+
 
 
 

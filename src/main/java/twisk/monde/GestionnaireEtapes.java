@@ -18,7 +18,9 @@ public class GestionnaireEtapes implements Iterable<Etape>{
       return etapes.size() ;
     }
 
-
+    public Etape getEtape(int numEtape){
+        return etapes.get(numEtape);
+    }
     @Override
     public Iterator<Etape> iterator() {
         return etapes.iterator() ;
