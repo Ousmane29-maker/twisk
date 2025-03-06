@@ -8,8 +8,8 @@ public class ClientTwisk {
     public static void main(String[] args){
         System.out.println(("---TOBOGAN---"));
         testMonde1();
-        System.out.println(("\n---HOPITAL--- "));
-        testMonde2();
+//        System.out.println(("\n---HOPITAL--- "));
+//        testMonde2();
     }
 
     private static void testMonde2() {

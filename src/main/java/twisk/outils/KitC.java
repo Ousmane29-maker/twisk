@@ -1,0 +1,58 @@
+package twisk.outils;
+
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+
+public class KitC {
+    public KitC() {
+
+    }
+
+    public void creerEnvironnement(){
+        Path directory = Paths.get("/tmp/twisk");
+        try {
+            // création du répertoire twisk sous /tmp.
+            // Ne déclenche pas d’erreur si le répertoire existe déjà
+            Files.createDirectories(directory);
+            // copie des fichiers programmeC.o et def.h sous /tmp/twisk
+            String[] liste = {"programmeC.o", "def.h"};
+            for (String nom : liste) {
+                InputStream src = getClass().getResourceAsStream("/codeC/" + nom);
+                Path dest = directory.resolve(nom);
+                Files.copy(src, dest, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void creerFichier(String codeC){
+        BufferedWriter flotFiltre ;
+        FileWriter flot ;
+        try {
+            flot = new FileWriter("/tmp/twisk/client.c") ;
+            flotFiltre = new BufferedWriter(flot) ;
+            flotFiltre.write(codeC) ;
+            flotFiltre.close() ;
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void compiler(){
+        ProcessBuilder pb = new ProcessBuilder("gcc", "-Wall", "-ansi", "-pedantic", "-fPIC", "-c", "/tmp/twisk/client.c", "-o", "/tmp/twisk/client.o");
+        try {
+            pb.inheritIO().start().waitFor();
+        } catch (InterruptedException | IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+}

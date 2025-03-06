@@ -48,7 +48,7 @@ public class Activite extends Etape{
         sc.append("delai(").append(getTemps()).append(",").append(getEcartTemps()).append(");\n");
         sc.append("transfert(").
                 append(numEtape).append(",")
-                .append(gestionnaireEtapes.getEtape(0).numEtape())
+                .append(gestionnaireEtapes.getEtape(0).getNumEtape())
                 .append(");\n");
         sc.append(gestionnaireEtapes.getEtape(0).toC());
 

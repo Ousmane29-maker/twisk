@@ -9,7 +9,7 @@ public class SasEntree extends Activite{
 
     public String toC(){
         StringBuilder str = new StringBuilder();
-        str.append("entree(").append(numEtape).append(");\n");
+        str.append("entrer(").append(numEtape).append(");\n");
         str.append(super.toC());
         return str.toString();
     }

@@ -78,11 +78,10 @@ public class Monde implements Iterable<Etape>{
     }
 
     public String toC(){
-        //
         StringBuilder sc = new StringBuilder();
-        //header dans C
+        //header dans clientC
         sc.append("#include <stdio.h>\n");
-        sc.append("#include ../ressources/codeC/def.h\n");
+        sc.append("#include \"def.h\"\n");  // def.h est bien copié dans /tmp/twisk/
 
         //body
         sc.append("void simulation(int ids){ \n");
