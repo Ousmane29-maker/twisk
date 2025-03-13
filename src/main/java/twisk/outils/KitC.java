@@ -55,4 +55,19 @@ public class KitC {
 
     }
 
+    public void construireLaBibliotheque() {
+        ProcessBuilder pb = new ProcessBuilder(
+                "gcc", "-shared",
+                "/tmp/twisk/programmeC.o",
+                "/tmp/twisk/client.o",
+                "-o", "/tmp/twisk/libTwisk.so"
+        );
+        try {
+            pb.inheritIO().start().waitFor();
+        } catch (InterruptedException | IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
 }

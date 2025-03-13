@@ -50,9 +50,9 @@ public class ClientTwisk {
 
     public static void testMonde1(){
         Monde monde = new Monde() ;
-        Etape balade = new Activite("balade au zoo", 20,3) ;
+        Etape balade = new Activite("1232baladeauzoo", 20,3) ;
         Etape accesToboggan = new Guichet("accès au toboggan",5);
-        Etape toboggan = new ActiviteRestreinte("toboggan",8,2) ;
+        Etape toboggan = new ActiviteRestreinte("acces-au-tobogga",8,2) ;
 
         balade.ajouterSuccesseur(accesToboggan);
         accesToboggan.ajouterSuccesseur(toboggan);

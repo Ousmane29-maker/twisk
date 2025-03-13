@@ -12,9 +12,12 @@ public class Simulation {
     public void simuler(Monde monde){
         kitC.creerFichier(monde.toC());
         kitC.compiler();
+        kitC.construireLaBibliotheque();
 
         System.out.println(monde.toString());
         System.out.println(monde.toC()); // affichage du toC de monde.
+
     }
+
 
 }
