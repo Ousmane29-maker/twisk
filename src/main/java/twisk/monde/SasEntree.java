@@ -1,7 +1,5 @@
 package twisk.monde;
 
-import javax.print.DocFlavor;
-
 public class SasEntree extends Activite{
     public SasEntree() {
         super("entrée");
@@ -9,7 +7,7 @@ public class SasEntree extends Activite{
 
     public String toC(){
         StringBuilder str = new StringBuilder();
-        str.append("entrer(").append(numEtape).append(");\n");
+        str.append("entrer(").append(genererConstanteNumEtape()).append(");\n");
         str.append(super.toC());
         return str.toString();
     }

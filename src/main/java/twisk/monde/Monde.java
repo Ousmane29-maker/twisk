@@ -1,8 +1,6 @@
 package twisk.monde;
 
-import java.text.Normalizer;
 import java.util.Iterator;
-import java.util.Locale;
 
 public class Monde implements Iterable<Etape>{
 
@@ -87,15 +85,18 @@ public class Monde implements Iterable<Etape>{
         sc.append("#include <stdio.h>\n");
         sc.append("#include \"def.h\"\n");  // def.h est bien copié dans /tmp/twisk/
 
-        // Exemple de données simulées : (À remplacer par les vraies étapes)
-
         for (Etape etape : lesEtapes) {
-            String constante = etape.genererNomConstante();
-            sc.append("#define ").append(constante).append(" ").append(etape.getNumEtape()).append("\n");
+            String constanteNumEtape = etape.genererConstanteNumEtape();
+            sc.append("#define ").append(constanteNumEtape).append(" ").append(etape.getNumEtape()).append("\n");
+            if(etape.estUnGuichet()){
+                Guichet guichet = (Guichet) etape;
+                String constanteNumSemaphore = guichet.genererConstanteNumSemaphore();
+                sc.append("#define ").append(constanteNumSemaphore).append(" ").append(guichet.getNumSemaphore()).append("\n");
+            }
         }
 
         //body
-        sc.append("void simulation(int ids){ \n");
+        sc.append("\nvoid simulation(int ids){ \n");
         if(entree!= null){
             sc.append(entree.toC());
         }

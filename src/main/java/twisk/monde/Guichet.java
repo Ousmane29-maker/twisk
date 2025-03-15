@@ -45,10 +45,10 @@ public class Guichet extends Etape{
         //guichet genere tout pour les deux etapes.
         // Passe la main au successeur de l'activite restreinte.
         StringBuilder str = new StringBuilder();
-        str.append("P(ids,").append(numSemaphore).append(");\n") ; // P
+        str.append("P(ids,").append(genererConstanteNumSemaphore()).append(");\n") ; // P
         str.append("transfert("). //transfert guichet -> activiteRestreinte
-                append(numEtape).append(",")
-                .append(gestionnaireEtapes.getEtape(0).getNumEtape())
+                append(genererConstanteNumEtape()).append(",")
+                .append(gestionnaireEtapes.getEtape(0).genererConstanteNumEtape())
                 .append(");\n");
 
         ActiviteRestreinte activiteRestreinte = (ActiviteRestreinte) gestionnaireEtapes.getEtape(0);
@@ -56,16 +56,19 @@ public class Guichet extends Etape{
                 append(activiteRestreinte.getTemps()).append(",").
                 append(activiteRestreinte.getEcartTemps()).append(");\n");
 
-        str.append("V(ids,").append(numSemaphore).append(");\n") ; // V
+        str.append("V(ids,").append(genererConstanteNumSemaphore()).append(");\n") ; // V
 
         str.append("transfert("). //transfert activiteRestreinte -> succActiviteRestreinte
-                append(activiteRestreinte.getNumEtape()).append(",")
-                .append(activiteRestreinte.gestionnaireEtapes.getEtape(0).getNumEtape())
+                append(activiteRestreinte.genererConstanteNumEtape()).append(",")
+                .append(activiteRestreinte.gestionnaireEtapes.getEtape(0).genererConstanteNumEtape())
                 .append(");\n");
 
         str.append(activiteRestreinte.gestionnaireEtapes.getEtape(0).toC()) ; // la suite...
         return str.toString();
     }
 
+    public String genererConstanteNumSemaphore(){
+        return "SEM_"+genererConstanteNumEtape() ;
+    }
 
 }

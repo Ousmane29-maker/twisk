@@ -47,8 +47,8 @@ public class Activite extends Etape{
         StringBuilder sc = new StringBuilder();
         sc.append("delai(").append(getTemps()).append(",").append(getEcartTemps()).append(");\n");
         sc.append("transfert(").
-                append(numEtape).append(",")
-                .append(gestionnaireEtapes.getEtape(0).getNumEtape())
+                append(genererConstanteNumEtape()).append(",")
+                .append(gestionnaireEtapes.getEtape(0).genererConstanteNumEtape())
                 .append(");\n");
         sc.append(gestionnaireEtapes.getEtape(0).toC());
 
