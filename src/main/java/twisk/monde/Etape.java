@@ -3,17 +3,13 @@ package twisk.monde;
 import twisk.outils.FabriqueNumero;
 
 import java.text.Normalizer;
-import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Locale;
-import java.util.Map;
 
 public abstract class Etape implements Iterable<Etape> {
     protected String nom ;
     protected GestionnaireEtapes gestionnaireEtapes;
     protected int numEtape ;
 
-    private static final Map<String, Integer> nameCounts = new HashMap<>();
     public Etape(String nom){
 
         this.nom = nom;
@@ -81,7 +77,7 @@ public abstract class Etape implements Iterable<Etape> {
 
     public abstract String toC();
 
-    public String genererNomConstante() {
+    public String genererConstanteNumEtape() {
 
         // Supprime les accents
         String nomNormalise = Normalizer.normalize(nom, Normalizer.Form.NFD)
@@ -92,21 +88,11 @@ public abstract class Etape implements Iterable<Etape> {
                 .replaceAll("[^A-Z0-9]", "_");//si ce ne sont pas entre A-Z ou 0-9,on va replacer par "_"
 
         // Vérifier que le nom ne commence pas par un chiffre
-        if (nomConstante.matches("^[0-9].*")) { // ^ cad commence pas un chiffre
+        if (nomConstante.matches("^[0-9].*")) { // ^[0-9] cad commence pas un chiffre
             nomConstante = "ETAPE_" + nomConstante;
         }
 
-        //traiter la situation si des noms sont la meme
-        if (nameCounts.containsKey(nomConstante)) {
-            int count = nameCounts.get(nomConstante) + 1;
-            nameCounts.put(nomConstante, count);
-            nomConstante = nomConstante + "_" + count; // 添加编号
-        } else {
-            nameCounts.put(nomConstante, 1);
-        }
-
-
-        return nomConstante;
+        return nomConstante +'_'+numEtape;
     }
 
 
