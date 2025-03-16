@@ -2,7 +2,7 @@ import org.junit.Test;
 import twisk.monde.*;
 import twisk.outils.FabriqueNumero;
 
-import static org.junit.Assert.assertEquals;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class FabriqueNumeroTest {
