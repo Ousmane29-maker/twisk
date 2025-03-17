@@ -60,7 +60,7 @@ public class Simulation {
                     }
                 }
                 System.out.println();
-                if(etape.getNumEtape() == 1 && nbClientActuel  == getNbClients()){ // Condition d'arrêt : Tous les clients sont à l'étape 1 (sortie)
+                if(numEtape == 1 && nbClientActuel  == getNbClients()){ // Condition d'arrêt : Tous les clients sont à l'étape 1 (sortie)
                     stop = true ;
                 }
             }
