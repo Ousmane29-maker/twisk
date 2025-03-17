@@ -58,6 +58,8 @@ public class Monde implements Iterable<Etape>{
 
 
 
+
+
     public Iterator<Etape> iterator(){
 
         return lesEtapes.iterator();
@@ -67,6 +69,24 @@ public class Monde implements Iterable<Etape>{
     public SasEntree getEntree() {
         return entree ;
     }
+
+    public int[] getJetonsGuichets() {
+        int[] jetons = new int[nbGuichets()];
+        int i = 0;
+        for (Etape etape : lesEtapes) {
+            if (etape.estUnGuichet()) {
+                jetons[i] = ((Guichet) etape).getNbJetons();
+                i++;
+            }
+        }
+        return jetons;
+    }
+
+//    public int[] getJetonsGuichets() {
+//        return new int[]{2, 5};
+//    }
+
+
 
     @Override
     public String toString() {

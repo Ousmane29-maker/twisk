@@ -27,6 +27,10 @@ public class KitC {
                 Path dest = directory.resolve(nom);
                 Files.copy(src, dest, StandardCopyOption.REPLACE_EXISTING);
             }
+            Files.copy(Paths.get("src/main/ressources/codeC/codeNatif.o"),
+                    directory.resolve("codeNatif.o"),
+                    StandardCopyOption.REPLACE_EXISTING);
+
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -59,6 +63,7 @@ public class KitC {
         ProcessBuilder pb = new ProcessBuilder(
                 "gcc", "-shared",
                 "/tmp/twisk/programmeC.o",
+                "/tmp/twisk/codeNatif.o",
                 "/tmp/twisk/client.o",
                 "-o", "/tmp/twisk/libTwisk.so"
         );
