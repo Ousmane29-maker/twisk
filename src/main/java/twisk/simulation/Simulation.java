@@ -1,5 +1,6 @@
 package twisk.simulation;
 
+import twisk.monde.Etape;
 import twisk.monde.Monde;
 import twisk.outils.KitC;
 
@@ -41,21 +42,37 @@ public class Simulation {
         boolean stop = false;
         while (!stop) {
             int[] positions = this.ou_sont_les_clients(monde.nbEtapes(), NB_CLIENTS);
-            for (int etape = 0; etape < monde.nbEtapes(); etape++) {
-                int nb_client_actuel = positions[etape * (monde.nbEtapes() + 1)];
-                System.out.print("étape " + etape + " - " + nb_client_actuel + " client" + (nb_client_actuel > 1 ? "s : " : " : "));
+
+            for (Etape etape : monde) {
+                int nb_client_actuel = positions[etape.getNumEtape() * (NB_CLIENTS + 1)];
+                System.out.print("étape " + etape.getNom() + " - " + nb_client_actuel + " client" + (nb_client_actuel > 1 ? "s : " : " : "));
 
                 for (int i = 1; i <= nb_client_actuel; i++) {
-                    System.out.print(positions[etape * (monde.nbEtapes() + 1) + i]);
+                    System.out.print(positions[etape.getNumEtape() * (monde.nbEtapes() + 1) + i]);
                     if (i < nb_client_actuel) {
                         System.out.print(", ");
                     }
                 }
                 System.out.println();
-                if(etape == monde.nbEtapes() - 1 && nb_client_actuel == NB_CLIENTS){ // conditon d'arrets
+                if(etape.getNumEtape() == 1 && nb_client_actuel == NB_CLIENTS){ // conditon d'arrets la sortie a tjrs numEtape = 1
                     stop = true ;
                 }
             }
+//            for (int etape = 0; etape < monde.nbEtapes(); etape++) {
+//                int nb_client_actuel = positions[etape * (NB_CLIENTS + 1)];
+//                System.out.print("étape " + etape + " - " + nb_client_actuel + " client" + (nb_client_actuel > 1 ? "s : " : " : "));
+//
+//                for (int i = 1; i <= nb_client_actuel; i++) {
+//                    System.out.print(positions[etape * (monde.nbEtapes() + 1) + i]);
+//                    if (i < nb_client_actuel) {
+//                        System.out.print(", ");
+//                    }
+//                }
+//                System.out.println();
+//                if(etape == 1 && nb_client_actuel == NB_CLIENTS){ // conditon d'arrets
+//                    stop = true ;
+//                }
+//            }
 
             try {
                 Thread.sleep(100);

@@ -3,7 +3,8 @@ import twisk.monde.*;
 
 import static org.junit.Assert.assertTrue;
 
-public class MondeTest {
+public class
+MondeTest {
     @Test
     public void testACommeEntree() {
         Monde monde = new Monde();
