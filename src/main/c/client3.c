@@ -18,7 +18,6 @@ void simulation(int ids){
     delai(6, 3);
     transfert(ENTREE, GUICHET1);
     P(ids, NUM_SEM_GUICHET1);
-    delai(6, 2);
     transfert(GUICHET1, ACTIVITE1);
     delai(4, 2);
     V(ids,NUM_SEM_GUICHET1);

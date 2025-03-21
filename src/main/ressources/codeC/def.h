@@ -19,7 +19,7 @@ int V(int semid, int numero) ;
 
 int* start_simulation(int nbEtapes, int nbGuichets, int nbClients, int *tabJetonsGuichets) ;
 int* ou_sont_les_clients(int nbEtapes, int nbClients) ;
-void nettoyage() ;
+void nettoyage(void) ;
 
 /* la fonction déclarée dans le code C des clients ******************************************************************************/
 

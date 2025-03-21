@@ -9,33 +9,67 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
+/**
+ * La classe KitC gère la création de l'environnement nécessaire à la simulation en C, la génération du fichier source C,
+ * la compilation du fichier source et la construction de la bibliothèque partagée.
+ * Elle est responsable de :
+ * 1. Créer un répertoire pour stocker les fichiers nécessaires à la simulation en C.
+ * 2. Copier les fichiers nécessaires dans ce répertoire.
+ * 3. Générer un fichier source C à partir du code fourni.
+ * 4. Compiler le fichier source C.
+ * 5. Créer une bibliothèque partagée à partir des fichiers compilés.
+ * @author Ousmane Dia, étudiant à l'Université de Lorraine
+ * @author Xiao Qin, étudiant à l'Université de Lorraine
+ * @version 1.0
+ */
+
 public class KitC {
+
+    /**
+     * Constructeur par défaut de la classe KitC.
+     */
     public KitC() {
 
     }
 
+
+    /**
+     * Crée le répertoire nécessaire pour stocker les fichiers de la simulation et copie les fichiers
+     * nécessaires dans ce répertoire sous /tmp/twisk.
+     * Les fichiers "programmeC.o" et "def.h" sont copiés dans le répertoire créé, ainsi que le fichier
+     * "codeNatif.o" depuis un emplacement spécifique.
+     * Si le répertoire existe déjà, il ne sera pas recréé.
+     */
     public void creerEnvironnement(){
         Path directory = Paths.get("/tmp/twisk");
         try {
-            // création du répertoire twisk sous /tmp.
-            // Ne déclenche pas d’erreur si le répertoire existe déjà
+            // Création du répertoire twisk sous /tmp.
             Files.createDirectories(directory);
-            // copie des fichiers programmeC.o et def.h sous /tmp/twisk
+
+            // Copie des fichiers programmeC.o et def.h depuis les ressources dans le JAR
             String[] liste = {"programmeC.o", "def.h"};
             for (String nom : liste) {
                 InputStream src = getClass().getResourceAsStream("/codeC/" + nom);
                 Path dest = directory.resolve(nom);
                 Files.copy(src, dest, StandardCopyOption.REPLACE_EXISTING);
             }
-            Files.copy(Paths.get("src/main/ressources/codeC/codeNatif.o"),
-                    directory.resolve("codeNatif.o"),
-                    StandardCopyOption.REPLACE_EXISTING);
+
+            // Copie du fichier codeNatif.o depuis le JAR
+            InputStream srcCodeNatif = getClass().getResourceAsStream("/codeC/codeNatif.o");
+            Files.copy(srcCodeNatif, directory.resolve("codeNatif.o"), StandardCopyOption.REPLACE_EXISTING);
 
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
+
+
+    /**
+     * Crée un fichier source C à partir du code fourni et le sauvegarde sous /tmp/twisk/client.c.
+     * Le code C doit être fourni sous forme de chaîne de caractères.
+     * @param codeC Le code C à écrire dans le fichier.
+     */
     public void creerFichier(String codeC){
         BufferedWriter flotFiltre ;
         FileWriter flot ;
@@ -49,6 +83,11 @@ public class KitC {
         }
     }
 
+
+    /**
+     * Compile le fichier source C situé à /tmp/twisk/client.c en utilisant GCC.
+     * La compilation crée un fichier objet client.o dans /tmp/twisk.
+     */
     public void compiler(){
         ProcessBuilder pb = new ProcessBuilder("gcc", "-Wall", "-ansi", "-pedantic", "-fPIC", "-c", "/tmp/twisk/client.c", "-o", "/tmp/twisk/client.o");
         try {
@@ -59,6 +98,12 @@ public class KitC {
 
     }
 
+
+    /**
+     * Construit la bibliothèque partagée libTwisk.so à partir des fichiers objets générés.
+     * La bibliothèque partagée est construite en utilisant les fichiers "programmeC.o", "codeNatif.o", et "client.o".
+     * Le résultat est un fichier libTwisk.so situé dans le répertoire /tmp/twisk.
+     */
     public void construireLaBibliotheque() {
         ProcessBuilder pb = new ProcessBuilder(
                 "gcc", "-shared",

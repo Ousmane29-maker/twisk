@@ -2,11 +2,29 @@ package twisk.monde;
 
 import java.util.Iterator;
 
+/**
+ * Représente le monde dans lequel évoluent les étapes d'une simulation.
+ * Le monde contient des étapes, une entrée et une sortie.
+ * @author Ousmane Dia, étudiant à l'Université de Lorraine
+ * @author Xiao Qin, étudiant à l'Université de Lorraine
+ * @version 1.0
+ */
+
 public class Monde implements Iterable<Etape>{
 
+    /** Gestionnaire des étapes dans le monde. */
     private GestionnaireEtapes lesEtapes;
+
+    /** Sas d'entrée dans le monde. */
     private SasEntree entree;
+
+    /** Sas de sortie dans le monde. */
     private SasSortie sortie;
+
+    /**
+     * Construction
+     * Ajoute l'entrée et la sortie .
+     */
 
     public Monde(){
 
@@ -16,6 +34,11 @@ public class Monde implements Iterable<Etape>{
         ajouter(entree,sortie);
     }
 
+    /**
+     * Associe des étapes comme successeurs de l'entrée du monde.
+     * @param etapes les étapes à ajouter comme successeurs de l'entrée.
+     */
+
     public void aCommeEntree(Etape...etapes){
 
         for(Etape etape: etapes){
@@ -23,6 +46,11 @@ public class Monde implements Iterable<Etape>{
         }
 
     }
+
+    /**
+     * Definie des étapes comme sortie.
+     * @param etapes les étapes à ajouter comme sortie.
+     */
 
     public void aCommeSortie(Etape...etapes){
 
@@ -32,6 +60,10 @@ public class Monde implements Iterable<Etape>{
 
     }
 
+    /**
+     * Ajoute des étapes à la liste des étapes du monde.
+     * @param etapes les étapes à ajouter au monde.
+     */
     public void ajouter(Etape...etapes){
 
         lesEtapes.ajouter(etapes);
@@ -39,12 +71,20 @@ public class Monde implements Iterable<Etape>{
     }
 
 
+    /**
+     * Retourne le nombre total d'étapes dans le monde.
+     * @return le nombre d'étapes.
+     */
     public int nbEtapes(){
 
         return lesEtapes.nbEtapes();
 
     }
 
+    /**
+     * Retourne le nombre de guichets présents dans le monde.
+     * @return le nombre de guichets.
+     */
     public int nbGuichets(){
 
         int count = 0;
@@ -57,37 +97,46 @@ public class Monde implements Iterable<Etape>{
     }
 
 
-
-
-
+    /**
+     * Permet d'itérer sur les étapes du monde.
+     * @return un itérateur sur les étapes.
+     */
     public Iterator<Etape> iterator(){
 
         return lesEtapes.iterator();
 
     }
 
+    /**
+     * Retourne l'entrée du monde.
+     * @return l'entrée du monde.
+     */
     public SasEntree getEntree() {
         return entree ;
     }
 
+
+    /**
+     * Retourne un tableau représentant les jetons des guichets du monde.
+     * @return un tableau d'entiers représentant les jetons des guichets.
+     */
+
     public int[] getJetonsGuichets() {
         int[] jetons = new int[nbGuichets()];
-        int i = 0;
         for (Etape etape : lesEtapes) {
             if (etape.estUnGuichet()) {
-                jetons[i] = ((Guichet) etape).getNbJetons();
-                i++;
+                Guichet guichet = (Guichet) etape;
+                jetons[guichet.getNumSemaphore() - 1] = guichet.getNbJetons();
             }
         }
         return jetons;
     }
 
-//    public int[] getJetonsGuichets() {
-//        return new int[]{2, 5};
-//    }
 
-
-
+    /**
+     * Retourne une représentation sous forme de chaîne de caractères de toutes les étapes du monde.
+     * @return une chaîne de caractères représentant les étapes du monde.
+     */
     @Override
     public String toString() {
         StringBuilder sc = new StringBuilder();
@@ -98,7 +147,10 @@ public class Monde implements Iterable<Etape>{
     }
 
 
-
+    /**
+     * Génère le code C correspondant à la simulation du monde.
+     * @return une chaîne de caractères contenant le code C généré pour la simulation.
+     */
     public String toC(){
         StringBuilder sc = new StringBuilder();
         //header dans clientC
