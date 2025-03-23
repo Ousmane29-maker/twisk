@@ -42,22 +42,19 @@ public class KitC {
      */
     public void creerEnvironnement(){
         Path directory = Paths.get("/tmp/twisk");
+        String osName = System.getProperty("os.name"); // Récupère le nom du système d'exploitation
+        String bonDossier = osName.startsWith("Mac") ? "/codeC/Mac_OS/" : "/codeC/Linux/";
         try {
             // Création du répertoire twisk sous /tmp.
             Files.createDirectories(directory);
 
             // Copie des fichiers programmeC.o et def.h depuis les ressources dans le JAR
-            String[] liste = {"programmeC.o", "def.h"};
+            String[] liste = {"programmeC.o", "def.h", "codeNatif.o"};
             for (String nom : liste) {
-                InputStream src = getClass().getResourceAsStream("/codeC/" + nom);
+                InputStream src = getClass().getResourceAsStream(bonDossier + nom);
                 Path dest = directory.resolve(nom);
                 Files.copy(src, dest, StandardCopyOption.REPLACE_EXISTING);
             }
-
-            // Copie du fichier codeNatif.o depuis le JAR
-            InputStream srcCodeNatif = getClass().getResourceAsStream("/codeC/codeNatif.o");
-            Files.copy(srcCodeNatif, directory.resolve("codeNatif.o"), StandardCopyOption.REPLACE_EXISTING);
-
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -105,18 +102,18 @@ public class KitC {
      * Le résultat est un fichier libTwisk.so situé dans le répertoire /tmp/twisk.
      */
     public void construireLaBibliotheque() {
-        ProcessBuilder pb = new ProcessBuilder(
-                "gcc", "-shared",
-                "/tmp/twisk/programmeC.o",
-                "/tmp/twisk/codeNatif.o",
-                "/tmp/twisk/client.o",
-                "-o", "/tmp/twisk/libTwisk.so"
-        );
+        String osName = System.getProperty("os.name"); // le nom du OS
+        String libraryExtension = osName.startsWith("Mac") ? ".dylib" : ".so"; // l'extension
+        String libraryName = "/tmp/twisk/libTwisk" + libraryExtension;
+        ProcessBuilder pb = new ProcessBuilder("gcc", "-shared", "/tmp/twisk/programmeC.o", "/tmp/twisk/codeNatif.o", "/tmp/twisk/client.o",
+                "-o", libraryName);
+
         try {
             pb.inheritIO().start().waitFor();
         } catch (InterruptedException | IOException e) {
             e.printStackTrace();
         }
+
     }
 
 

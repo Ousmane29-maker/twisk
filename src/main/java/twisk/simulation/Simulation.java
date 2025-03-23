@@ -32,7 +32,7 @@ public class Simulation {
      * Initialisation avec un nombre par défaut de clients (6) et création de l'environnement pour la simulation en C.
      */
     public Simulation() {
-        this.nbClients = 6 ;
+        this.nbClients = 6 ; // Par defaut
         this.kitC = new KitC();
         this.kitC.creerEnvironnement();
     }
@@ -59,7 +59,11 @@ public class Simulation {
         kitC.compiler();
         kitC.construireLaBibliotheque();
         System.out.println(monde); // affichage de la la composition du graphe du monde
-        System.load("/tmp/twisk/libTwisk.so");
+
+        String osName = System.getProperty("os.name");
+        String libraryExtension = osName.startsWith("Mac") ? ".dylib" : ".so";
+        String libraryName = "/tmp/twisk/libTwisk" + libraryExtension;
+        System.load(libraryName);
 
         // main.c
         int[] processusClients = this.start_simulation(monde.nbEtapes(), monde.nbGuichets(), getNbClients(), monde.getJetonsGuichets());
