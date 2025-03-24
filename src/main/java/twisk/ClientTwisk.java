@@ -6,25 +6,26 @@ import twisk.simulation.Simulation;
 public class ClientTwisk {
 
     public static void main(String[] args){
-        System.out.println(("---TOBOGAN---"));
-        testMonde1();
+       // System.out.println(("---TOBOGAN---"));
+       // testMonde1();
 //        System.out.println(("\n---HOPITAL--- "));
 //        testMonde2();
+        testMonde3();
     }
 
     private static void testMonde2() {
 
         Monde monde = new Monde();
         Etape accueil = new Guichet("Accueil administratif", 10);
-        Etape salle_attente = new ActiviteRestreinte("Salle d'attente", 12,4);
-        Etape consultation = new Activite("Consultation avec un médecin", 7,2);
+        Etape salle_attente = new ActiviteRestreinte("Salle d'attente", 5,2);
+        Etape consultation = new Activite("Consultation avec un médecin", 4,2);
         Etape secretariat = new Guichet("Passage au secrétariat médical", 6);
-        Etape prise_de_sang = new Activite("Prise de sang",12,5);
-        Etape radiographie = new Activite("Radiographie", 15,2);
-        Etape attente_resultats = new Activite("Salle d'attente des résultats", 8,2);
-        Etape diagnostic = new Activite("Diagnostic et explication au patient", 11,5);
+        Etape prise_de_sang = new Activite("Prise de sang",3,1);
+        Etape radiographie = new Activite("Radiographie", 2,1);
+        Etape attente_resultats = new Activite("Salle d'attente des résultats", 5,2);
+        Etape diagnostic = new Activite("Diagnostic et explication au patient", 4,3);
         Etape pharmacie = new Guichet("Pharmacie", 5);
-        Etape paiement = new ActiviteRestreinte( "Facturation et paiement", 5,2);
+        Etape paiement = new ActiviteRestreinte( "Facturation et paiement", 3,2);
         Etape sortie_sans_cons = new ActiviteRestreinte("Sortie sans consultation");
 
         monde.ajouter(accueil,salle_attente,consultation,secretariat,prise_de_sang,radiographie,
@@ -67,6 +68,29 @@ public class ClientTwisk {
 
 
     }
+
+    public static void testMonde3(){
+        Monde monde = new Monde() ;
+        Etape balade = new Activite("balade au zoo", 6,3) ;
+        Etape fishing = new Activite("fishing", 5, 3);
+
+
+
+
+        monde.ajouter(balade,fishing);
+        monde.aCommeEntree(balade, fishing);
+        monde.aCommeSortie(fishing, balade);
+
+        Simulation simulation = new Simulation();
+        simulation.simuler(monde);
+
+
+
+    }
+
+
+
+
 
 
 }
