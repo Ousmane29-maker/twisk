@@ -74,9 +74,6 @@ public class ClientTwisk {
         Etape balade = new Activite("balade au zoo", 6,3) ;
         Etape fishing = new Activite("fishing", 5, 3);
 
-
-
-
         monde.ajouter(balade,fishing);
         monde.aCommeEntree(balade, fishing);
         monde.aCommeSortie(fishing, balade);

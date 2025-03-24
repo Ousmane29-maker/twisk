@@ -106,28 +106,28 @@ public class Activite extends Etape{
         //int nb = (int) ( (rand() / (float) RAND_MAX ) * nbSuccesseurs ) ;
         StringBuilder sc = new StringBuilder();
         int i = 0;
-            if(nbSuccesseurs() > 1){
-                sc.append("nb = ").append("(int)").append("(rand()/(float) RAND_MAX) * ").append(nbSuccesseurs());
-                sc.append(";\nswitch (nb) {\n");
-                for (Etape succ : gestionnaireEtapes) {
-                    sc.append("case " + i + ":\n");
-                    sc.append("transfert(" + genererConstanteNumEtape() + ", " + succ.genererConstanteNumEtape() + ");\n");
-                    sc.append("break;\n");
-                    sc.append(succ.toC());
-                    i++;
-                }
-                sc.append("}\n");
-
+        if(nbSuccesseurs() > 1){
+            sc.append("nb = ").append("(int)").append("(rand()/(float) RAND_MAX) * ").append(nbSuccesseurs());
+            sc.append(";\nswitch (nb) {\n");
+            for (Etape succ : gestionnaireEtapes) {
+                sc.append("case " + i + ":\n");
+                sc.append("transfert(" + genererConstanteNumEtape() + ", " + succ.genererConstanteNumEtape() + ");\n");
+                sc.append(succ.toC());
+                sc.append("break;\n");
+                i++;
             }
-            else {
-                sc.append("delai(").append(getTemps()).append(",").append(getEcartTemps()).append(");\n");
-                sc.append("transfert(").
-                        append(genererConstanteNumEtape()).append(",")
-                        .append(gestionnaireEtapes.getEtape(0).genererConstanteNumEtape())
-                        .append(");\n");
-                sc.append(gestionnaireEtapes.getEtape(0).toC());
+            sc.append("}\n");
 
-            }
+        }
+        else {
+            sc.append("delai(").append(getTemps()).append(",").append(getEcartTemps()).append(");\n");
+            sc.append("transfert(").
+                    append(genererConstanteNumEtape()).append(",")
+                    .append(gestionnaireEtapes.getEtape(0).genererConstanteNumEtape())
+                    .append(");\n");
+            sc.append(gestionnaireEtapes.getEtape(0).toC());
+
+        }
 
         return sc.toString();
 

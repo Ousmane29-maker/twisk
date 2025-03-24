@@ -169,6 +169,8 @@ public class Monde implements Iterable<Etape>{
 
         //body
         sc.append("\nvoid simulation(int ids){ \n");
+        sc.append("int nb ; \n");
+
         if(entree!= null){
             sc.append(entree.toC());
         }
