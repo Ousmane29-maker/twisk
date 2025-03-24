@@ -3,7 +3,7 @@ CC = gcc
 CFLAGS = -Wall
 LDFLAGS = -dynamiclib
 LIBNAME = libTwisk.dylib
-PROG_O = ../ressources/codeC/programmeC.o
+PROG_O = ../ressources/codeC/Mac_OS/programmeC.o
 
 
 client.o: client.c

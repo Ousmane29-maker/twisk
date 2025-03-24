@@ -1,4 +1,4 @@
-#include "../ressources/codeC/def.h"
+#include "../ressources/codeC/Mac_OS/def.h"
 
 #define NB_ETAPES 7
 #define NB_GUICHETS 2

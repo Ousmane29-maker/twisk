@@ -1,5 +1,6 @@
 #include <stdio.h>
-#include "../ressources/codeC/def.h"
+#include <time.h>
+#include "../ressources/codeC/Mac_OS/def.h"
 
 #define ENTREE 0
 #define SORTIE 6
@@ -21,6 +22,7 @@ void simulation(int ids){
     transfert(GUICHET1, ACTIVITE1);
     delai(4, 2);
     V(ids,NUM_SEM_GUICHET1);
+    delai(5, 3);
     transfert(ACTIVITE1, ACTIVITE2);
     delai(5, 3);
     transfert(ACTIVITE2, GUICHET2);

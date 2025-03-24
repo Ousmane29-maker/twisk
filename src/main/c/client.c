@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../ressources/codeC/def.h"
+#include "../ressources/codeC/Mac_OS/def.h"
 
 #define ENTREE 0
 #define SORTIE 3
