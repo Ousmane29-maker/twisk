@@ -1,6 +1,7 @@
 package twisk.simulation;
 
 import twisk.monde.Etape;
+import twisk.monde.GestionnaireEtapes;
 import twisk.monde.Monde;
 import twisk.outils.KitC;
 
@@ -20,6 +21,8 @@ public class Simulation {
     /** KitC permettant la gestion de l'environnement de simulation en C. */
     private KitC kitC ;
 
+    private GestionnaireClients gestionnaireClients ;
+
     /** Nombre de clients dans la simulation. */
     private int nbClients ;
 
@@ -35,6 +38,7 @@ public class Simulation {
         this.nbClients = 6 ; // Par defaut
         this.kitC = new KitC();
         this.kitC.creerEnvironnement();
+        gestionnaireClients = new GestionnaireClients();
     }
 
 
@@ -67,7 +71,7 @@ public class Simulation {
 
         // main.c
         int[] processusClients = this.start_simulation(monde.nbEtapes(), monde.nbGuichets(), getNbClients(), monde.getJetonsGuichets());
-
+        gestionnaireClients.setClients(processusClients);  // initiaiser  gestionnaire clients
         System.out.print("Les clients : ");
         for (int i = 0; i < getNbClients(); i++) {
             System.out.print(processusClients[i] + (i < getNbClients() - 1 ? ", " : ""));
@@ -77,12 +81,22 @@ public class Simulation {
         boolean stop = false;
         while (!stop) {
             int[] positions = this.ou_sont_les_clients(monde.nbEtapes(), getNbClients());
+//            int[] pidClients = new int[nbClients];
+//            // Recuperer le pid des clients
+//            for(int i =  0; i <= positions.length; i++){
+//                System.out.println(positions[i]);
+//                //pidClients[i - 1] = positions[i];
+//            }
+//
+
             for (Etape etape : monde) {
                 int numEtape = etape.getNumEtape();
                 int nbClientActuel  = positions[numEtape * (getNbClients() + 1)];
                 System.out.print("étape " + numEtape + " ("+ etape.getNom() + ") - " + nbClientActuel  + " client" + (nbClientActuel  > 1 ? "s : " : " : "));
                 for (int i = 1; i <= nbClientActuel ; i++) {
-                    System.out.print(positions[numEtape * (getNbClients() + 1) + i]);
+                    int pidClientActuel = positions[numEtape * (getNbClients() + 1) + i] ;
+                    gestionnaireClients.allerA(pidClientActuel, etape, i - 1); // deplacer le client
+                    System.out.print(pidClientActuel);
                     if (i < nbClientActuel ) {
                         System.out.print(", ");
                     }

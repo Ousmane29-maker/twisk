@@ -1,16 +1,27 @@
 package twisk;
 
 import twisk.monde.*;
+import twisk.outils.ClassLoaderPerso;
+import twisk.outils.FabriqueNumero;
 import twisk.simulation.Simulation;
+
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
 public class ClientTwisk {
 
     public static void main(String[] args){
-       // System.out.println(("---TOBOGAN---"));
-       // testMonde1();
-//        System.out.println(("\n---HOPITAL--- "));
-//        testMonde2();
-        testMonde3();
+       System.out.println(("---TOBOGAN---"));
+        testMonde1();
+
+        System.gc(); // demander au garbage collector de nettoyer (ClassLoaderPerso, etc.).
+        FabriqueNumero.getInstance().reset(); // réinitialiser les compteurs pour un nouveau monde.
+        System.out.println(("\n---HOPITAL--- "));
+        testMonde2();
+
+//        System.gc();
+//        FabriqueNumero.getInstance().reset();
+//        testMonde3();
     }
 
     private static void testMonde2() {
@@ -44,9 +55,7 @@ public class ClientTwisk {
         diagnostic.ajouterSuccesseur(pharmacie);
         pharmacie.ajouterSuccesseur(paiement);
 
-        Simulation simulation = new Simulation();
-        simulation.simuler(monde);
-
+        simulerMondeAvecClassLoaderPerso(monde, 5);
     }
 
     public static void testMonde1(){
@@ -61,11 +70,7 @@ public class ClientTwisk {
         monde.ajouter(balade,accesToboggan,toboggan);
         monde.aCommeEntree(balade);
         monde.aCommeSortie(toboggan);
-
-        Simulation simulation = new Simulation();
-        simulation.simuler(monde);
-
-
+        simulerMondeAvecClassLoaderPerso(monde, 4);
 
     }
 
@@ -78,12 +83,34 @@ public class ClientTwisk {
         monde.aCommeEntree(balade, fishing);
         monde.aCommeSortie(fishing, balade);
 
-        Simulation simulation = new Simulation();
-        simulation.simuler(monde);
-
+        simulerMondeAvecClassLoaderPerso(monde, 3);
 
 
     }
+
+    private static void simulerMondeAvecClassLoaderPerso(Monde monde, int nbClients) {
+        ClassLoaderPerso classLoaderPerso = new ClassLoaderPerso(ClientTwisk.class.getClassLoader());
+        try {
+            // Charger la classe Simulation via le ClassLoaderPerso
+            Class<?> classSimulation = classLoaderPerso.loadClass("twisk.simulation.Simulation");
+            // Créer une instance de Simulation avec le constructeur par défaut
+            Object simulationObject = classSimulation.getDeclaredConstructor().newInstance();
+            // Appeler la méthode setNbClients sur l'objet Simulation
+            Method setNbClients = classSimulation.getMethod("setNbClients", int.class);
+            setNbClients.invoke(simulationObject, nbClients);
+            // Appeler la méthode simuler sur l'objet Simulation
+            Method simuler = classSimulation.getMethod("simuler", Monde.class);
+            simuler.invoke(simulationObject, monde);
+
+        }catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException("Classe non trouvée", e);
+        } catch (InstantiationException | IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
+            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de la création de l'instance ou de l'appel de la méthode", e);
+        }
+    }
+
 
 
 

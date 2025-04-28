@@ -19,4 +19,13 @@ public class Client {
     public int getNumeroClient() {
         return numeroClient;
     }
+
+    public Etape getEtape() {
+        return etape;
+    }
+
+    public int getRang(){
+        return rang ;
+    }
+
 }

@@ -86,7 +86,6 @@ public class Monde implements Iterable<Etape>{
      * @return le nombre de guichets.
      */
     public int nbGuichets(){
-
         int count = 0;
         for(Etape etape: lesEtapes){
             if(etape.estUnGuichet()){
