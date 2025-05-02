@@ -1,0 +1,311 @@
+
+                    /*Style 0 et 1*/
+.zoneClients-0 {
+    -fx-border-color: #0059FF;
+    -fx-background-color: #e5e7e6;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.zoneClients-1 {
+    -fx-border-color: #FF5900;
+    -fx-background-color: #f4e1d2;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+/* Styles pour les activités */
+.activite-0, .activite-Selectionnee-0 {
+    -fx-border-color: #0059FF;
+    -fx-border-width: 2px;
+    -fx-padding: 7px 5px 5px 5px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, #212E53, 5, 0.1, 5, 5);
+}
+
+.activite-1, .activite-Selectionnee-1 {
+    -fx-border-color: #FF5900;
+    -fx-border-width: 2px;
+    -fx-padding: 7px 5px 5px 5px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, #532E21, 5, 0.1, 5, 5);
+}
+
+/* Fond par défaut pour une activité */
+.activite-0 {
+    -fx-background-color: #D4D3DC;
+}
+
+.activite-1 {
+    -fx-background-color: #EEE6D8;
+}
+
+/* Activité sélectionnée */
+.activite-Selectionnee-0 {
+    -fx-background-color: #A7E0E0;
+}
+
+.activite-Selectionnee-1 {
+    -fx-background-color: #A7E0E0;
+}
+
+/* Styles pour les points de contrôle */
+.pointDeControle-0 {
+    -fx-fill: #DB6A8F;
+    -fx-stroke: #DB6A8F;
+}
+
+.pointDeControle-1 {
+    -fx-fill: #DBA76A;
+    -fx-stroke: #DBA76A;
+}
+
+/* Styles pour les triangles */
+.triangle-0 {
+    -fx-fill: #CA3C66;
+    -fx-stroke: #CA3C66;
+}
+
+.triangle-1 {
+    -fx-fill: #430C05;
+    -fx-stroke: #430C05;
+}
+
+.triangle-Selectionne-0, .triangle-Selectionne-1 {
+    -fx-fill: #A7E0E0;
+    -fx-stroke: #A7E0E0;
+}
+
+/* Styles pour les lignes */
+.ligne-0, .ligne-Selectionnee-0, .ligne-1, .ligne-Selectionnee-1 {
+    -fx-stroke-width: 4;
+}
+
+.ligne-0, .ligne-Selectionnee-0 {
+    -fx-stroke: #CA3C66;
+}
+
+.ligne-1, .ligne-Selectionnee-1 {
+    -fx-stroke: #430C05;
+}
+
+/* Styles pour les courbes */
+.courbe-0, .courbe-Selectionnee-0, .courbe-1, .courbe-Selectionnee-1 {
+    -fx-stroke-width: 4;
+    -fx-fill: null;
+}
+
+.courbe-0, .courbe-Selectionnee-0 {
+    -fx-stroke: #CA3C66;
+}
+
+.courbe-1, .courbe-Selectionnee-1 {
+    -fx-stroke: #430C05;
+}
+
+.courbe-Selectionnee-0, .ligne-Selectionnee-0, .courbe-Selectionnee-1, .ligne-Selectionnee-1 {
+    -fx-stroke: #A7E0E0;
+}
+
+
+
+                    /* Style 2 */
+.zoneClients-2 {
+    -fx-border-color: #1ABC9C;
+    -fx-background-color: #E3F9F0;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.activite-2, .activite-Selectionnee-2 {
+    -fx-border-color: #F39C12;
+    -fx-border-width: 2px;
+    -fx-padding: 7px 5px 5px 5px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, #2980B9, 10, 0.1, 5, 5);  /* Ombre bleue */
+}
+
+.activite-2 {
+    -fx-background-color: #F9E79F;
+}
+
+.activite-Selectionnee-2 {
+    -fx-background-color: #F1C40F;
+}
+
+.pointDeControle-2 {
+    -fx-fill: #E74C3C;
+    -fx-stroke: #E74C3C;
+}
+
+
+.triangle-2 {
+    -fx-fill: #D35400;
+    -fx-stroke: #D35400;
+}
+
+.triangle-Selectionne-2 {
+    -fx-fill: #F39C12;
+    -fx-stroke: #F39C12;
+}
+
+/* Lignes */
+.ligne-2, .ligne-Selectionnee-2 {
+    -fx-stroke: #1ABC9C;
+    -fx-stroke-width: 4;
+}
+
+/* Courbes */
+.courbe-2, .courbe-Selectionnee-2 {
+    -fx-stroke: #1ABC9C;
+    -fx-stroke-width: 4;
+    -fx-fill: null;
+}
+
+.courbe-Selectionnee-2, .ligne-Selectionnee-2 {
+    -fx-stroke: #F1C40F;
+}
+
+
+
+                        /* Style 3 */
+.zoneClients-3 {
+    -fx-border-color: #8E44AD;
+    -fx-background-color: #F9EBDB;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.activite-3, .activite-Selectionnee-3 {
+    -fx-border-color: #3498DB;
+    -fx-border-width: 2px;
+    -fx-padding: 7px 5px 5px 5px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, #8E44AD, 10, 0.1, 5, 5);
+}
+
+.activite-3 {
+    -fx-background-color: #D4A5A5;
+}
+
+.activite-Selectionnee-3 {
+    -fx-background-color: #FF9AA2;
+}
+
+
+.pointDeControle-3 {
+    -fx-fill: #F39C12;
+    -fx-stroke: #F39C12;
+}
+
+/* Triangles */
+.triangle-3 {
+    -fx-fill: #8E44AD;
+    -fx-stroke: #8E44AD;
+}
+
+.triangle-Selectionne-3 {
+    -fx-fill: #3498DB;
+    -fx-stroke: #3498DB;
+}
+
+/* Lignes */
+.ligne-3, .ligne-Selectionnee-3 {
+    -fx-stroke: #8E44AD;
+    -fx-stroke-width: 4;
+}
+
+/* Courbes */
+.courbe-3, .courbe-Selectionnee-3 {
+    -fx-stroke: #8E44AD;
+    -fx-stroke-width: 4;
+    -fx-fill: null;
+}
+
+.courbe-Selectionnee-3, .ligne-Selectionnee-3 {
+    -fx-stroke: #3498DB;
+}
+
+
+
+
+.bouton-valider{
+    -fx-background-color: #9AC8EB;
+    -fx-border-radius: 15px;
+}
+
+.bouton-annuler{
+    -fx-background-color: #ECF8F6;
+    -fx-border-radius: 15px;
+}
+
+.root-param {
+    -fx-background-color: #FEEAA1;
+    -fx-text-fill: #5784BA;
+    -fx-font-size: 16px;
+    -fx-font-family: "Roboto", sans-serif;  /* Roboto avec une alternative sans-serif */
+}
+
+
+
+.caseClientsGuichet{
+    -fx-border-color: #24D26D;
+    -fx-border-width: 2px;
+    -fx-background-color: #e5e7e6;
+
+}
+
+.guichet , .guichet-selectionne {
+    -fx-border-width: 2px;
+    -fx-padding: 7px 5px 5px 5px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, #A5E9C0, 3, 0.1, 3, 3);
+}
+
+                    .guichet.theme-0 {
+                        -fx-border-color: #74EC8D;
+                        -fx-background-color: #ECF8F6;
+                    }
+
+                    .guichet.theme-1 {
+                        -fx-border-color: #FF5900;
+                        -fx-background-color: #FFE2C6;
+                    }
+                    .guichet.theme-2 {
+                        -fx-border-color: #F39C12;
+                        -fx-background-color: #F9E79F;
+                    }
+
+                    .guichet.theme-3 {
+                        -fx-border-color: #430C05;
+                        -fx-background-color: #F9EBDB;
+                    }
+
+
+                    /* Guichet sélectionné */
+                    .guichet-selectionne.theme-0{
+                        -fx-border-color: #74EC8D;
+                        -fx-background-color: #B2F0F0;
+                    }
+                    .guichet-selectionne.theme-1{
+                        -fx-border-color: #FF5900;
+                        -fx-background-color: #B2F0F0;
+                    }
+                    .guichet-selectionne.theme-2 {
+                        -fx-border-color: #F39C12;
+                        -fx-background-color: #F1C40F;
+                    }
+                    .guichet-selectionne.theme-3 {
+                        -fx-border-color: #430C05;
+                        -fx-background-color: #B2F0F0;
+                    }
+
+
+                    .zoneClients-guichet {
+                        -fx-background-color: #e5e7e6;
+                    }
