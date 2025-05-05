@@ -2,10 +2,7 @@ package twisk.mondeIG;
 
 import twisk.outils.FabriqueIdentifiant;
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 
 public abstract class EtapeIG implements Iterable<PointDeControleIG> {
     protected PointDeControleIG[] pointDeControles; // dans le sens des aiguis d'une montre
@@ -19,9 +16,17 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
     protected boolean entree = false;
     protected boolean sortie =  false ;
 
+    protected ArrayList<EtapeIG> successeurs ;
+    protected ArrayList<EtapeIG> predecesseurs ;
+
+    protected int accessible ;
+    protected int coAccessible;
+
     Random random = new Random();
 
     public EtapeIG(String nom, int larg, int haut) {
+        this.successeurs = new ArrayList<>() ;
+        this.predecesseurs = new ArrayList<>() ;
         this.nom = nom;
         this.largeur = larg;
         this.hauteur = haut;
@@ -33,6 +38,9 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         this.posY = random.nextInt(TailleComposants.getInstance().getHauteurFenetre() - (haut+haut)) ;
 
         initialiserPointsDeControles();
+        this.accessible = 0 ;
+        this.coAccessible = 0 ;
+
     }
 
     private void initialiserPointsDeControles(){
@@ -132,6 +140,62 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
     public boolean estActivite() {
         return false;
     }
+    public boolean estGuichet() {
+        return false ;
+    }
+
+    public int getAccessible() {
+        return accessible;
+    }
+
+    public int getCoAccessible() {
+        return coAccessible ;
+    }
+
+    public void setAccessible(int a) {
+        assert(a >= -1 && a <= 1) : "le parametre a doit être -1, 0 ou 1" ;
+        this.accessible = a;
+    }
+    public void setCoAccessible(int cA) {
+        assert(cA >= -1 && cA <= 1) : "le parametre cA doit être -1, 0 ou 1" ;
+        this.coAccessible = cA ;
+    }
+
+    public void ajouterSuccesseur(EtapeIG etapeIG){
+        successeurs.add(etapeIG);
+    }
+
+    public void supprimerSuccesseur(EtapeIG etapeIG){
+        successeurs.remove(etapeIG);
+    }
+
+    public void ajouterPredecesseur(EtapeIG etapeIG){
+        predecesseurs.add(etapeIG);
+    }
+
+    public void supprimerPredecesseur(EtapeIG etapeIG){
+        predecesseurs.remove(etapeIG);
+    }
+
+    public Iterator<EtapeIG> iteratorSuccesseur(){
+        return successeurs.iterator();
+    }
+
+    public Iterator<EtapeIG> iteratorPredecesseur(){
+        return predecesseurs.iterator();
+    }
+
+    public int getNbSuccesseurs() {
+        return successeurs.size() ;
+    }
+    public int getNbPredecesseurs() {
+        return predecesseurs.size() ;
+    }
+
+    public boolean estActiviteRestreinte(){
+        return false ;
+    }
+
 
 
 }

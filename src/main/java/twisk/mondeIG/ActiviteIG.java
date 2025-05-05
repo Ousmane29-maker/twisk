@@ -34,4 +34,13 @@ public class ActiviteIG extends EtapeIG {
     public boolean estActivite(){
         return true ;
     }
+
+    public boolean estActiviteRestreinte(){
+        for(EtapeIG etapeIG : predecesseurs){
+            if(etapeIG.estGuichet()){
+                return true ;
+            }
+        }
+        return false ;
+    }
 }

@@ -14,6 +14,10 @@ public class GuichetIG extends EtapeIG{
     public void setNbJetons(int nbJetons) {
         this.nbJetons = nbJetons;
     }
+
+    public boolean estGuichet() {
+        return true ;
+    }
     @Override
     public String toString() {
         return nom + " : " + nbJetons + " jetons" ;

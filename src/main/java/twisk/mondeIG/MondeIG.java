@@ -89,6 +89,11 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
             arcs.add(new LigneDroiteIG(pt1, pt2));
         }
 
+        EtapeIG etapeDepart = pt1.getEtape();
+        EtapeIG etapeFinale = pt2.getEtape();
+        etapeDepart.ajouterSuccesseur(etapeFinale);
+        etapeFinale.ajouterPredecesseur(etapeDepart);
+
         notifierObservateurs();
     }
 
@@ -191,6 +196,8 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
             //recuperation des arcs a supprimer
             for(ArcIG arc : arcs){
                 if(arc.getEtape1().equals(etape) || arc.getEtape2().equals(etape)){
+                    arc.getEtape1().supprimerSuccesseur(arc.getEtape2());
+                    arc.getEtape2().supprimerPredecesseur(arc.getEtape1());
                     arcsAsupprimer.add(arc);
                 }
             }
@@ -198,6 +205,11 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
             etapes.entrySet().removeIf(entry -> entry.getValue().equals(etape)); // suppression de l'etape lui meme;
         }
 
+        // supprimerSuccesseur et supprimerPredecesseur des etapes des arcs selectionnes.
+        for(ArcIG arc : arcsSelectionnes){
+            arc.getEtape1().supprimerSuccesseur(arc.getEtape2());
+            arc.getEtape2().supprimerPredecesseur(arc.getEtape1());
+        }
         //supprimer les arcs selectionnnes.
         arcs.removeAll(arcsSelectionnes) ;
 
@@ -369,4 +381,72 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         effacerEtapeSelectionnee() ;
         notifierObservateurs();
     }
+
+    public boolean auMoinsUneEntree(){
+        for(EtapeIG etapeIG : etapes.values()){
+            if(etapeIG.estEntree()){
+                return true ;
+            }
+        }
+        return false ;
+    }
+
+    public boolean auMoinsUneSortie(){
+        for(EtapeIG etapeIG : etapes.values()){
+            if(etapeIG.estSortie()){
+                return true ;
+            }
+        }
+        return false ;
+    }
+
+    public boolean estAccessible(EtapeIG etapeIG) {
+        if (etapeIG.getAccessible() == 1) return true;
+        if (etapeIG.getAccessible() == -1) return false;
+
+        if (etapeIG.estEntree()) {
+            etapeIG.setAccessible(1);
+            return true;
+        }
+        Iterator<EtapeIG> itPredecesseur = etapeIG.iteratorPredecesseur();
+        while (itPredecesseur.hasNext()) {
+            EtapeIG pred = itPredecesseur.next();
+            if(estAccessible(pred)){
+                etapeIG.setAccessible(1) ;
+                return true ;
+            }
+        }
+        etapeIG.setAccessible(-1);
+        return false;
+    }
+    public void resetAccessibilites() {
+        for (EtapeIG e : etapes.values()) {
+            e.setAccessible(0);
+            e.setCoAccessible(0);
+        }
+    }
+
+
+
+
+    public boolean meneAUneSortie(EtapeIG etapeIG) {
+        if (etapeIG.getCoAccessible() == 1) return true;
+        if (etapeIG.getCoAccessible() == -1) return false;
+
+        if (etapeIG.estSortie()) {
+            etapeIG.setCoAccessible(1);
+            return true;
+        }
+        Iterator<EtapeIG> itSuccesseur = etapeIG.iteratorSuccesseur();
+        while (itSuccesseur.hasNext()) {
+            EtapeIG succ = itSuccesseur.next();
+            if(meneAUneSortie(succ)){
+                etapeIG.setCoAccessible(1);
+                return true ;
+            }
+        }
+        etapeIG.setCoAccessible(-1);
+        return false;
+    }
+
 }
