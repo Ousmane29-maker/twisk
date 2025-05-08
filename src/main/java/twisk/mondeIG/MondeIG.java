@@ -41,7 +41,7 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
     public int getNbActivites(){
         int count = 0;
         for(EtapeIG etape : etapes.values()){
-            if(etape.estActivite()){
+            if(etape.estUneActivite()){
                 count++ ;
             }
         }
@@ -238,7 +238,7 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         EtapeIG etape = etapes.get(key) ;
         int hautEtape ;
         int largEtape ;
-        if(etape.estActivite()){
+        if(etape.estUneActivite()){
             hautEtape = TailleComposants.getInstance().getHauteurActivite() ;
             largEtape = TailleComposants.getInstance().getLargeurActivite();
         }else{
@@ -321,10 +321,10 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
     }
 
     public boolean uneSeuleActiviteEstSelectionnee(){
-        return etapesSelectionnees.size() == 1 && etapesSelectionnees.get(0).estActivite() ;
+        return etapesSelectionnees.size() == 1 && etapesSelectionnees.get(0).estUneActivite() ;
     }
     public boolean unSeulGuichetEstSelectionnee() {
-        return etapesSelectionnees.size() == 1 && !etapesSelectionnees.get(0).estActivite() ;
+        return etapesSelectionnees.size() == 1 && !etapesSelectionnees.get(0).estUneActivite() ;
     }
 
     public void effacerEtapeSelectionnee(){

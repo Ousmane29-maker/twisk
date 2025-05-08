@@ -15,7 +15,7 @@ public class GuichetIG extends EtapeIG{
         this.nbJetons = nbJetons;
     }
 
-    public boolean estGuichet() {
+    public boolean estUnGuichet() {
         return true ;
     }
     @Override

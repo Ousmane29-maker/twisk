@@ -5,7 +5,7 @@ import twisk.outils.FabriqueIdentifiant;
 import java.util.*;
 
 public abstract class EtapeIG implements Iterable<PointDeControleIG> {
-    protected PointDeControleIG[] pointDeControles; // dans le sens des aiguis d'une montre
+    protected ArrayList<PointDeControleIG> pointDeControles;
     protected String nom;
     protected String identifiant;
     protected int posX;
@@ -25,6 +25,7 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
     Random random = new Random();
 
     public EtapeIG(String nom, int larg, int haut) {
+        this.pointDeControles = new ArrayList<>();
         this.successeurs = new ArrayList<>() ;
         this.predecesseurs = new ArrayList<>() ;
         this.nom = nom;
@@ -42,24 +43,16 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         this.coAccessible = 0 ;
 
     }
-
-    private void initialiserPointsDeControles(){
-        pointDeControles = new PointDeControleIG[4] ;
-        PointDeControleIG pdcGauche = new PointDeControleIG(posX, posY+hauteur/2, this) ;
-        PointDeControleIG pdcDroite = new PointDeControleIG(posX + largeur, posY+hauteur/2, this) ;
-        PointDeControleIG pdcBas = new PointDeControleIG(posX+largeur/2,posY+hauteur, this) ;
-        PointDeControleIG pdcHaut = new PointDeControleIG(posX+largeur/2, posY, this) ;
-        pointDeControles[0] = pdcHaut ;
-        pointDeControles[1] = pdcDroite ;
-        pointDeControles[2] = pdcBas ;
-        pointDeControles[3] = pdcGauche ;
+    protected void initialiserPointsDeControles() {
+        pointDeControles.add(new PointDeControleIG(posX + largeur, posY + hauteur / 2, this)); // droite
+        pointDeControles.add(new PointDeControleIG(posX, posY + hauteur / 2, this));           // gauche
     }
 
-    public void relocatePdcs(){
-        pointDeControles[0].setCoordonnee(posX+largeur/2, posY);
-        pointDeControles[1].setCoordonnee(posX + largeur, posY+hauteur/2);
-        pointDeControles[2].setCoordonnee(posX+largeur/2,posY+hauteur);
-        pointDeControles[3].setCoordonnee(posX, posY+hauteur/2);
+    public void relocatePdcs() {
+        // droite
+        pointDeControles.get(0).setCoordonnee(posX + largeur, posY + hauteur / 2);
+        // gauche
+        pointDeControles.get(1).setCoordonnee(posX, posY + hauteur / 2);
     }
 
     public String getNom() {
@@ -101,7 +94,7 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
     public abstract String toString() ;
 
     public Iterator<PointDeControleIG> iterator(){
-        return Arrays.stream(pointDeControles).iterator() ;
+        return pointDeControles.iterator() ;
     }
 
     @Override
@@ -115,10 +108,10 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
 
     // pour les tests :
     public PointDeControleIG getPdcDroite(){
-        return pointDeControles[1] ;
+        return pointDeControles.get(0) ;
     }
     public PointDeControleIG getPdcGauche(){
-        return pointDeControles[3] ;
+        return pointDeControles.get(1) ;
     }
 
     public void setEntree() {
@@ -137,10 +130,10 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         return sortie ;
     }
 
-    public boolean estActivite() {
+    public boolean estUneActivite() {
         return false;
     }
-    public boolean estGuichet() {
+    public boolean estUnGuichet() {
         return false ;
     }
 
@@ -192,7 +185,7 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         return predecesseurs.size() ;
     }
 
-    public boolean estActiviteRestreinte(){
+    public boolean estUneActiviteRestreinte(){
         return false ;
     }
 

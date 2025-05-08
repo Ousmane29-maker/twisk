@@ -6,16 +6,20 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.TilePane;
 import twisk.mondeIG.MondeIG;
+import twisk.mondeIG.SimulationIG;
 
 
 public class VueOutils extends TilePane implements Observateur{
     private Button btnAjouterActivite ;
     private Button btnAjouterGuichet ;
+
+    private Button btnSimuler ;
     private MondeIG monde ;
     public VueOutils(MondeIG monde){
         this.monde = monde ;
         this.btnAjouterActivite = new Button();
         this.btnAjouterGuichet = new Button();
+        this.btnSimuler = new Button() ;
 
         Image imageAjouterActivite = new Image(getClass().getResourceAsStream("/images/ajouterActivite.png"), 40, 40, true, true) ;
         ImageView iconAjouterActivite = new ImageView(imageAjouterActivite) ;
@@ -23,18 +27,25 @@ public class VueOutils extends TilePane implements Observateur{
         Image imageAjouterGuichet = new Image(getClass().getResourceAsStream("/images/ajouterGuichet.png"), 40, 40, true, true) ;
         ImageView iconAjouterGuichet = new ImageView(imageAjouterGuichet) ;
 
+        Image imageSimuler = new Image(getClass().getResourceAsStream("/images/run.png"), 40, 40, true, true) ;
+        ImageView iconSimuler = new ImageView(imageSimuler) ;
+
         this.btnAjouterActivite.setGraphic(iconAjouterActivite);
         this.btnAjouterGuichet.setGraphic(iconAjouterGuichet);
+        this.btnSimuler.setGraphic(iconSimuler);
 
         Tooltip tooltipActivite = new Tooltip("Ajouter une activité") ;
         this.btnAjouterActivite.setTooltip(tooltipActivite);
         Tooltip tooltipGuichet = new Tooltip("Ajouter un guichet") ;
         this.btnAjouterGuichet.setTooltip(tooltipGuichet);
+        Tooltip tooltipSimuler= new Tooltip("Lancer la simulation") ;
+        this.btnSimuler.setTooltip(tooltipSimuler);
 
         this.btnAjouterActivite.setOnAction(new EcouteurBouton(monde, "Activité"));
         this.btnAjouterGuichet.setOnAction(new EcouteurBouton(monde, "Guichet"));
+        this.btnSimuler.setOnAction(new EcouteurSimuler(monde)) ;
 
-        this.getChildren().addAll(btnAjouterActivite, btnAjouterGuichet);
+        this.getChildren().addAll(btnAjouterActivite, btnAjouterGuichet, btnSimuler);
         this.setHgap(10);
         this.monde.ajouterObservateur(this);
     }

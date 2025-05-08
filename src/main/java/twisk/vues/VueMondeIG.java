@@ -1,6 +1,5 @@
 package twisk.vues;
 
-import javafx.scene.input.DataFormat;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.Pane;
@@ -52,7 +51,7 @@ public class VueMondeIG extends Pane implements Observateur {
         //ajouts des etapes et points de controles
         for(EtapeIG etape : monde){
             // ajout de l'etape en premier
-            if(etape.estActivite()){
+            if(etape.estUneActivite()){
                 VueActiviteIG vueActiviteIG = new VueActiviteIG(monde, etape);
                 vueActiviteIG.relocate(etape.getPosX(), etape.getPosY());
                 this.getChildren().add(vueActiviteIG);

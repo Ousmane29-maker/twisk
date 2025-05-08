@@ -12,6 +12,21 @@ public class ActiviteIG extends EtapeIG {
 
     }
 
+    @Override
+    protected void initialiserPointsDeControles() {
+        super.initialiserPointsDeControles(); // gauche + droite
+        pointDeControles.add(new PointDeControleIG(posX + largeur / 2, posY, this));           // haut
+        pointDeControles.add(new PointDeControleIG(posX + largeur / 2, posY + hauteur, this)); // bas
+    }
+
+    @Override
+    public void relocatePdcs() {
+        super.relocatePdcs(); // met à jour droite + gauche
+        // haut
+        pointDeControles.get(2).setCoordonnee(posX + largeur / 2, posY);
+        // bas
+        pointDeControles.get(3).setCoordonnee(posX + largeur / 2, posY + hauteur);
+    }
     public int getTemps() {
         return temps;
     }
@@ -31,13 +46,13 @@ public class ActiviteIG extends EtapeIG {
     }
 
     @Override
-    public boolean estActivite(){
+    public boolean estUneActivite(){
         return true ;
     }
 
-    public boolean estActiviteRestreinte(){
+    public boolean estUneActiviteRestreinte(){
         for(EtapeIG etapeIG : predecesseurs){
-            if(etapeIG.estGuichet()){
+            if(etapeIG.estUnGuichet()){
                 return true ;
             }
         }
