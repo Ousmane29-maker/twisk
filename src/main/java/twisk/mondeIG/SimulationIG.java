@@ -120,7 +120,7 @@ public class SimulationIG {
         System.gc(); // demander au garbage collector de nettoyer (ClassLoaderPerso, etc.).
         FabriqueNumero.getInstance().reset(); // réinitialiser les compteurs pour un nouveau monde.
         Monde monde = creerMonde();
-        simulerMondeAvecClassLoaderPerso(monde, 5);
+        simulerMondeAvecClassLoaderPerso(monde, 5); // nbClients par defaut , à definir dynamiquement plus tard.
     }
     private void simulerMondeAvecClassLoaderPerso(Monde monde, int nbClients) {
         ClassLoaderPerso classLoaderPerso = new ClassLoaderPerso(this.getClass().getClassLoader());

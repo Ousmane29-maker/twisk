@@ -117,12 +117,7 @@ public class Guichet extends Etape{
 
         str.append("V(ids,").append(genererConstanteNumSemaphore()).append(");\n") ; // V
 
-        str.append("transfert("). //transfert activiteRestreinte -> succActiviteRestreinte
-                append(activiteRestreinte.genererConstanteNumEtape()).append(",")
-                .append(activiteRestreinte.gestionnaireEtapes.getEtape(0).genererConstanteNumEtape())
-                .append(");\n");
-
-        str.append(activiteRestreinte.gestionnaireEtapes.getEtape(0).toC()) ; // la suite...
+        str.append(activiteRestreinte.toC()) ; // la suite...
         return str.toString();
     }
 

@@ -102,35 +102,72 @@ public class Activite extends Etape{
      * Le code C inclut le délai (temps et écart) et le transfert vers le successeur de l'activité.
      * @return Le code C généré pour cette activité.
      */
-    public String toC(){
-        //int nb = (int) ( (rand() / (float) RAND_MAX ) * nbSuccesseurs ) ;
+//    public String toC(){
+//        StringBuilder sc = new StringBuilder();
+//        sc.append("delai(").append(getTemps()).append(",").append(getEcartTemps()).append(");\n");
+//        int i = 0;
+//        if(nbSuccesseurs() > 1){
+//            sc.append("switch (rand_int(").append(nbSuccesseurs()).append(")) {\n");
+//            for (Etape succ : gestionnaireEtapes) {
+//                sc.append("case " + i + ":\n");
+//                sc.append("transfert(" + genererConstanteNumEtape() + ", " + succ.genererConstanteNumEtape() + ");\n");
+//                sc.append(succ.toC());
+//                sc.append("break;\n");
+//                i++;
+//            }
+//            sc.append("}\n");
+//
+//        }
+//        else {
+//            sc.append("transfert(").
+//                    append(genererConstanteNumEtape()).append(",")
+//                    .append(gestionnaireEtapes.getEtape(0).genererConstanteNumEtape())
+//                    .append(");\n");
+//            sc.append(gestionnaireEtapes.getEtape(0).toC());
+//
+//        }
+//
+//        return sc.toString();
+//
+//    }
+
+    public String toC() {
         StringBuilder sc = new StringBuilder();
-        int i = 0;
-        if(nbSuccesseurs() > 1){
-            sc.append("nb = ").append("(int)").append("(rand()/(float) RAND_MAX) * ").append(nbSuccesseurs());
-            sc.append(";\nswitch (nb) {\n");
-            for (Etape succ : gestionnaireEtapes) {
-                sc.append("case " + i + ":\n");
-                sc.append("transfert(" + genererConstanteNumEtape() + ", " + succ.genererConstanteNumEtape() + ");\n");
+
+        sc.append("delai(")
+                .append(getTemps()).append(", ")
+                .append(getEcartTemps()).append(");\n");
+
+        sc.append(genererToC_TransfertEtSuccesseurs());
+
+        return sc.toString();
+    }
+
+    protected String genererToC_TransfertEtSuccesseurs() {
+        StringBuilder sc = new StringBuilder();
+        int nbSucc = gestionnaireEtapes.nbEtapes();
+        if (nbSucc > 1) {
+            sc.append("switch (rand_int(").append(nbSucc).append(")) {\n");
+            for (int i = 0; i < nbSucc; i++) {
+                Etape succ = gestionnaireEtapes.getEtape(i);
+                sc.append("case ").append(i).append(":\n");
+                sc.append("transfert(")
+                        .append(genererConstanteNumEtape()).append(", ")
+                        .append(succ.genererConstanteNumEtape()).append(");\n");
                 sc.append(succ.toC());
                 sc.append("break;\n");
-                i++;
             }
             sc.append("}\n");
-
-        }
-        else {
-            sc.append("delai(").append(getTemps()).append(",").append(getEcartTemps()).append(");\n");
-            sc.append("transfert(").
-                    append(genererConstanteNumEtape()).append(",")
-                    .append(gestionnaireEtapes.getEtape(0).genererConstanteNumEtape())
-                    .append(");\n");
-            sc.append(gestionnaireEtapes.getEtape(0).toC());
-
+        } else if (nbSucc == 1) {
+            Etape succ = gestionnaireEtapes.getEtape(0);
+            sc.append("transfert(")
+                    .append(genererConstanteNumEtape()).append(", ")
+                    .append(succ.genererConstanteNumEtape()).append(");\n");
+            sc.append(succ.toC());
         }
 
         return sc.toString();
-
     }
+
 
 }

@@ -165,10 +165,13 @@ public class Monde implements Iterable<Etape>{
                 sc.append("#define ").append(constanteNumSemaphore).append(" ").append(guichet.getNumSemaphore()).append("\n");
             }
         }
-
         //body
+        // la fonction rand_int
+        sc.append("\nint rand_int(int n) { \n") ;
+        sc.append("return ").append("(rand()/(float) RAND_MAX) * n ; ") ;
+        sc.append("\n}\n");
+        // la fonction simulation
         sc.append("\nvoid simulation(int ids){ \n");
-        sc.append("int nb ; \n");
 
         if(entree!= null){
             sc.append(entree.toC());

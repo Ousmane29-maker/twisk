@@ -26,7 +26,7 @@ public class EcouteurParametreGuichet implements EventHandler<ActionEvent> {
         parametreStage.setTitle("Paramètre du guichet");
         parametreStage.initModality(Modality.APPLICATION_MODAL);
         Label labelNbJetons = new Label("Nombre de jetons :");
-        Spinner spinnerNbJetons = new Spinner<>(0,100,3);
+        Spinner spinnerNbJetons = new Spinner<>(1,100,3);
         spinnerNbJetons.setEditable(false);
         HBox hBoxNbJetons = new HBox(10);
         hBoxNbJetons.getChildren().addAll(labelNbJetons, spinnerNbJetons);

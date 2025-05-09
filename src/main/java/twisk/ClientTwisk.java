@@ -11,17 +11,17 @@ import java.lang.reflect.Method;
 public class ClientTwisk {
 
     public static void main(String[] args){
-       System.out.println(("---TOBOGAN---"));
-        testMonde1();
+//       System.out.println(("---TOBOGAN---"));
+//        testMonde1();
+//
+//        System.gc(); // demander au garbage collector de nettoyer (ClassLoaderPerso, etc.).
+//        FabriqueNumero.getInstance().reset(); // réinitialiser les compteurs pour un nouveau monde.
+//        System.out.println(("\n---HOPITAL--- "));
+//        testMonde2();
 
-        System.gc(); // demander au garbage collector de nettoyer (ClassLoaderPerso, etc.).
-        FabriqueNumero.getInstance().reset(); // réinitialiser les compteurs pour un nouveau monde.
-        System.out.println(("\n---HOPITAL--- "));
-        testMonde2();
-
-//        System.gc();
-//        FabriqueNumero.getInstance().reset();
-//        testMonde3();
+        System.gc();
+        FabriqueNumero.getInstance().reset();
+        testMonde3();
     }
 
     private static void testMonde2() {
@@ -83,7 +83,7 @@ public class ClientTwisk {
         monde.aCommeEntree(balade, fishing);
         monde.aCommeSortie(fishing, balade);
 
-        simulerMondeAvecClassLoaderPerso(monde, 3);
+        simulerMondeAvecClassLoaderPerso(monde, 6);
 
 
     }

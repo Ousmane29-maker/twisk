@@ -31,4 +31,9 @@ public class ActiviteRestreinte extends Activite{
         super(nom, t, e);
     }
 
+    @Override
+    public String toC() {
+        return genererToC_TransfertEtSuccesseurs() ;
+    }
+
 }
