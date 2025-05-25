@@ -18,9 +18,10 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
 
     protected ArrayList<EtapeIG> successeurs ;
     protected ArrayList<EtapeIG> predecesseurs ;
-
     protected int accessible ;
     protected int coAccessible;
+
+    protected ArrayList<ClientIG> clientIGs;
 
     Random random = new Random();
 
@@ -187,6 +188,16 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
 
     public boolean estUneActiviteRestreinte(){
         return false ;
+    }
+
+    public void nettoie(){
+
+        this.clientIGs.clear();
+
+    }
+
+    public void ajouterClientIG(ClientIG clientIG){
+        this.clientIGs.add(clientIG);
     }
 
 

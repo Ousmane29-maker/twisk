@@ -5,17 +5,26 @@ import twisk.exceptions.MondeException;
 import twisk.monde.*;
 import twisk.outils.ClassLoaderPerso;
 import twisk.outils.FabriqueNumero;
+import twisk.simulation.Client;
 import twisk.simulation.Simulation;
+import twisk.vues.Observateur;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Iterator;
 
-public class SimulationIG {
+public class SimulationIG implements Observateur {
     private MondeIG mondeIG;
 
+    private ArrayList<Client> tmp;
+
+    private CorrespondancesEtapes ce;
+
     public SimulationIG(MondeIG mondeIG){
+
         this.mondeIG = mondeIG;
+        this.tmp = new ArrayList<>();
     }
     
     /*
@@ -145,5 +154,19 @@ public class SimulationIG {
         }
     }
 
+    @Override
+    public void reagir() {
+        ArrayList<ClientIG> tmpClientIG = new ArrayList<>();
+        for(Client client : tmp){
+            Etape etape = client.getEtape();
+            if(etape != null){
+                EtapeIG etapeIG = this.ce.get(etape);
+                if(etapeIG != null){
+                    tmpClientIG.add(new ClientIG(etapeIG,client.getNumeroClient(),client.getRang()));
+                }
+            }
+        }
+        this.mondeIG.setClientIG(new ArrayList<>(tmpClientIG));
 
+    }
 }

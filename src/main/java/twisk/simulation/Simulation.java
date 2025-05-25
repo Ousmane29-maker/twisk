@@ -3,8 +3,10 @@ package twisk.simulation;
 import twisk.monde.Etape;
 import twisk.monde.GestionnaireEtapes;
 import twisk.monde.Monde;
+import twisk.mondeIG.SujetObserve;
 import twisk.outils.KitC;
 
+import java.util.Iterator;
 
 
 /**
@@ -17,7 +19,7 @@ import twisk.outils.KitC;
  * @author Xiao Qin, étudiant à l'Université de Lorraine
  * @version 1.0
  */
-public class Simulation {
+public class Simulation extends SujetObserve implements Iterable<Client>{
     /** KitC permettant la gestion de l'environnement de simulation en C. */
     private KitC kitC ;
 
@@ -102,14 +104,17 @@ public class Simulation {
                     }
                 }
                 System.out.println();
+                this.notifierObservateurs();
                 if(numEtape == 1 && nbClientActuel  == getNbClients()){ // Condition d'arrêt : Tous les clients sont à l'étape 1 (sortie)
                     stop = true ;
                 }
             }
             try {
+                this.notifierObservateurs();
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
+                this.notifierObservateurs();
             }
         }
 
@@ -123,5 +128,9 @@ public class Simulation {
      */
     public void setNbClients(int i) {
         this.nbClients = i;
+    }
+
+    public Iterator<Client> iterator() {
+        return this.gestionnaireClients.iterator();
     }
 }

@@ -25,6 +25,8 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
 
     private int style ;
 
+    private boolean isRunning;
+
     public MondeIG() {
         this.etapes = new HashMap<>();
         this.arcs = new ArrayList<>() ;
@@ -33,7 +35,9 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         arcsSelectionnes = new ArrayList<>() ;
         style = 0;
         this.ajouter("Activité"); // Par defaut le monde contient une activite.
+        this.isRunning=false;
     }
+
 
     public int getNbEtapes(){
         return etapes.size();
@@ -447,6 +451,31 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         }
         etapeIG.setCoAccessible(-1);
         return false;
+    }
+
+    public void setClientIG(ArrayList<ClientIG> cIG) {
+        for(EtapeIG i : this.etapes.values()){
+            i.nettoie();
+        }
+        Iterator<ClientIG> it = cIG.iterator();
+        while(it.hasNext()){
+            ClientIG clientIG = it.next();
+            EtapeIG etapeIG = clientIG.getEtapeIG();
+            if(etapeIG !=null){
+                clientIG = new ClientIG(etapeIG ,clientIG.getNoClient(),clientIG.getRangClient());
+                etapeIG.ajouterClientIG(clientIG);
+            }
+        }
+        this.notifierObservateurs();
+    }
+
+    public boolean isRunning() {
+        return isRunning;
+    }
+
+    public void setRunning(boolean running) {
+        isRunning = running;
+        this.notifierObservateurs();
     }
 
 }
