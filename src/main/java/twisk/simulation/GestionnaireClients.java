@@ -2,6 +2,7 @@ package twisk.simulation;
 
 import twisk.monde.Etape;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
@@ -43,4 +44,10 @@ public class GestionnaireClients implements Iterable<Client> {
     public void nettoyer(){
         clients.clear();
     }
+
+    public ArrayList<Client> getClients() {
+        return new ArrayList<>(clients.values());
+    }
+
+
 }

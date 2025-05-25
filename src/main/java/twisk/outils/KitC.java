@@ -1,5 +1,7 @@
 package twisk.outils;
 
+import twisk.simulation.Client;
+
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -8,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 
 /**
  * La classe KitC gère la création de l'environnement nécessaire à la simulation en C, la génération du fichier source C,
@@ -114,6 +117,21 @@ public class KitC {
             e.printStackTrace();
         }
 
+    }
+
+    /**
+     * Méthode pour tuer les processus C. tue les PID.
+     * @param p ArrayList de clients.
+     */
+    public void destructionC(ArrayList<Client> p){
+        try{
+            for(Client c : p) {
+                ProcessBuilder process = new ProcessBuilder("kill", "-9", String.valueOf(c.getNumeroClient()));
+                process.inheritIO().start().waitFor();
+            }
+        }catch (InterruptedException | IOException ex){
+            ex.printStackTrace();
+        }
     }
 
 

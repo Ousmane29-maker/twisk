@@ -6,6 +6,7 @@ import twisk.monde.Monde;
 import twisk.mondeIG.SujetObserve;
 import twisk.outils.KitC;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 
 
@@ -110,9 +111,13 @@ public class Simulation extends SujetObserve implements Iterable<Client>{
                 }
             }
             try {
+//                kitC.destructionC(getgestClientArray());
+//                this.gestionnaireClients.nettoyer();
                 this.notifierObservateurs();
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
+//                kitC.destructionC(getgestClientArray());
+//                this.gestionnaireClients.nettoyer();
                 e.printStackTrace();
                 this.notifierObservateurs();
             }
@@ -132,5 +137,9 @@ public class Simulation extends SujetObserve implements Iterable<Client>{
 
     public Iterator<Client> iterator() {
         return this.gestionnaireClients.iterator();
+    }
+
+    public ArrayList<Client> getgestClientArray(){
+        return this.gestionnaireClients.getClients();
     }
 }
