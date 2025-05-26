@@ -1,5 +1,6 @@
 package twisk.mondeIG;
 
+import javafx.application.Platform;
 import twisk.ClientTwisk;
 import twisk.exceptions.MondeException;
 import twisk.monde.*;
@@ -16,15 +17,14 @@ import java.util.Iterator;
 
 public class SimulationIG implements Observateur {
     private MondeIG mondeIG;
-
-    private ArrayList<Client> tmp;
-
-    private CorrespondancesEtapes ce;
+    private CorrespondancesEtapes correspondancesEtapes;
+    private Object simulationObject;
 
     public SimulationIG(MondeIG mondeIG){
 
         this.mondeIG = mondeIG;
-        this.tmp = new ArrayList<>();
+        this.correspondancesEtapes = new CorrespondancesEtapes();
+        mondeIG.ajouterObservateur(this);
     }
     
     /*
@@ -79,7 +79,6 @@ public class SimulationIG implements Observateur {
     }
 
     private Monde creerMonde() {
-        CorrespondancesEtapes correspondancesEtapes = new CorrespondancesEtapes();
         Monde monde = new Monde();
         creerEtapesEtCorrespondances(monde, correspondancesEtapes); // ajouter les etapes dans le monde et faire la correspondance.
         ajouterSuccesseurs(correspondancesEtapes); // faire le lien entre les etapes du monde
@@ -137,7 +136,7 @@ public class SimulationIG implements Observateur {
             // Charger la classe Simulation via le ClassLoaderPerso
             Class<?> classSimulation = classLoaderPerso.loadClass("twisk.simulation.Simulation");
             // Créer une instance de Simulation avec le constructeur par défaut
-            Object simulationObject = classSimulation.getDeclaredConstructor().newInstance();
+            simulationObject = classSimulation.getDeclaredConstructor().newInstance();
             // Appeler la méthode setNbClients sur l'objet Simulation
             Method setNbClients = classSimulation.getMethod("setNbClients", int.class);
             setNbClients.invoke(simulationObject, nbClients);
@@ -145,10 +144,12 @@ public class SimulationIG implements Observateur {
             Method simuler = classSimulation.getMethod("simuler", Monde.class);
             simuler.invoke(simulationObject, monde);
 
+
         }catch (ClassNotFoundException e) {
             e.printStackTrace();
             throw new RuntimeException("Classe non trouvée", e);
         } catch (InstantiationException | IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
+           // e.printStackTrace();
             e.printStackTrace();
             throw new RuntimeException("Erreur lors de la création de l'instance ou de l'appel de la méthode", e);
         }
@@ -157,16 +158,37 @@ public class SimulationIG implements Observateur {
     @Override
     public void reagir() {
         ArrayList<ClientIG> tmpClientIG = new ArrayList<>();
-        for(Client client : tmp){
-            Etape etape = client.getEtape();
-            if(etape != null){
-                EtapeIG etapeIG = this.ce.get(etape);
-                if(etapeIG != null){
-                    tmpClientIG.add(new ClientIG(etapeIG,client.getNumeroClient(),client.getRang()));
-                }
-            }
-        }
-        this.mondeIG.setClientIG(new ArrayList<>(tmpClientIG));
 
+        try {
+            Class<?> simClass = simulationObject.getClass();
+            Method getIterator = simClass.getMethod("iterator");
+            Iterator<?> iterator = (Iterator<?>) getIterator.invoke(simulationObject);
+
+            while (iterator.hasNext()) {
+                Object client = iterator.next();
+
+                // Obtenir les infos du client via réflexion
+                Method getEtape = client.getClass().getMethod("getEtape");
+                Method getNumero = client.getClass().getMethod("getNumeroClient");
+                Method getRang = client.getClass().getMethod("getRang");
+
+                Object etape = getEtape.invoke(client);
+                int numero = (int) getNumero.invoke(client);
+                int rang = (int) getRang.invoke(client);
+
+                EtapeIG etapeIG = this.correspondancesEtapes.get((Etape) etape);
+
+                tmpClientIG.add(new ClientIG(etapeIG, numero, rang));
+            }
+
+            this.mondeIG.setClientIG(tmpClientIG);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de l’accès aux clients");
+        }
     }
+
+
+
 }

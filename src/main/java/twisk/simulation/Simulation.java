@@ -1,10 +1,12 @@
 package twisk.simulation;
 
+import javafx.application.Platform;
 import twisk.monde.Etape;
 import twisk.monde.GestionnaireEtapes;
 import twisk.monde.Monde;
 import twisk.mondeIG.SujetObserve;
 import twisk.outils.KitC;
+import twisk.outils.ThreadsManager;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -84,14 +86,6 @@ public class Simulation extends SujetObserve implements Iterable<Client>{
         boolean stop = false;
         while (!stop) {
             int[] positions = this.ou_sont_les_clients(monde.nbEtapes(), getNbClients());
-//            int[] pidClients = new int[nbClients];
-//            // Recuperer le pid des clients
-//            for(int i =  0; i <= positions.length; i++){
-//                System.out.println(positions[i]);
-//                //pidClients[i - 1] = positions[i];
-//            }
-//
-
             for (Etape etape : monde) {
                 int numEtape = etape.getNumEtape();
                 int nbClientActuel  = positions[numEtape * (getNbClients() + 1)];
@@ -105,25 +99,31 @@ public class Simulation extends SujetObserve implements Iterable<Client>{
                     }
                 }
                 System.out.println();
-                this.notifierObservateurs();
                 if(numEtape == 1 && nbClientActuel  == getNbClients()){ // Condition d'arrêt : Tous les clients sont à l'étape 1 (sortie)
                     stop = true ;
                 }
             }
+            this.notifierObservateurs();
             try {
-//                kitC.destructionC(getgestClientArray());
-//                this.gestionnaireClients.nettoyer();
-                this.notifierObservateurs();
-                Thread.sleep(1000);
+                Thread.sleep(500);
             } catch (InterruptedException e) {
-//                kitC.destructionC(getgestClientArray());
-//                this.gestionnaireClients.nettoyer();
-                e.printStackTrace();
-                this.notifierObservateurs();
+                throw new RuntimeException(e);
             }
+
+//            try {
+////                kitC.destructionC(getgestClientArray());
+////
+//
+//            } catch (InterruptedException e) {
+////                kitC.destructionC(getgestClientArray());
+////
+//                e.printStackTrace();
+//            }
         }
 
         this.nettoyage();
+//        this.gestionnaireClients.nettoyer();
+//        ThreadsManager.getInstance().detruireTout();
 
     }
 
@@ -139,7 +139,5 @@ public class Simulation extends SujetObserve implements Iterable<Client>{
         return this.gestionnaireClients.iterator();
     }
 
-    public ArrayList<Client> getgestClientArray(){
-        return this.gestionnaireClients.getClients();
-    }
+
 }

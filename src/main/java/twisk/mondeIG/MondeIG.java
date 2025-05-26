@@ -25,6 +25,8 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
 
     private int style ;
 
+
+
     private boolean isRunning;
 
     public MondeIG() {
@@ -117,6 +119,7 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
     public Iterator<ArcIG> iteratorArc() {
         return arcs.iterator();
     }
+
     @Override
     public Iterator<EtapeIG> iterator() {
         return etapes.values().iterator();
@@ -454,20 +457,18 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
     }
 
     public void setClientIG(ArrayList<ClientIG> cIG) {
-        for(EtapeIG i : this.etapes.values()){
-            i.nettoie();
+        for (EtapeIG etape : etapes.values()) {
+            etape.nettoyerClients();
         }
-        Iterator<ClientIG> it = cIG.iterator();
-        while(it.hasNext()){
-            ClientIG clientIG = it.next();
-            EtapeIG etapeIG = clientIG.getEtapeIG();
-            if(etapeIG !=null){
-                clientIG = new ClientIG(etapeIG ,clientIG.getNoClient(),clientIG.getRangClient());
-                etapeIG.ajouterClientIG(clientIG);
-            }
+        for (ClientIG client : cIG) {
+            EtapeIG etape = client.getEtapeIG();
+            etape.ajouterClients(client);
+            System.out.println("Client ajouté à " + etape.getNom());
+
         }
-        this.notifierObservateurs();
+        notifierObservateurs();
     }
+
 
     public boolean isRunning() {
         return isRunning;

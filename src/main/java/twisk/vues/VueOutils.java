@@ -24,8 +24,8 @@ public class VueOutils extends TilePane implements Observateur{
         this.btnAjouterActivite = new Button();
         this.btnAjouterGuichet = new Button();
         this.btnSimuler = new Button() ;
-        this.btnStart = new Button();
-        updateStartButton();
+//        this.btnStart = new Button();
+//        updateStartButton();
 
         Image imageAjouterActivite = new Image(getClass().getResourceAsStream("/images/ajouterActivite.png"), 40, 40, true, true) ;
         ImageView iconAjouterActivite = new ImageView(imageAjouterActivite) ;
@@ -51,7 +51,7 @@ public class VueOutils extends TilePane implements Observateur{
         this.btnAjouterGuichet.setOnAction(new EcouteurBouton(monde, "Guichet"));
         this.btnSimuler.setOnAction(new EcouteurSimuler(monde)) ;
 
-        this.getChildren().addAll(btnAjouterActivite, btnAjouterGuichet, btnSimuler, btnStart);
+        this.getChildren().addAll(btnAjouterActivite, btnAjouterGuichet, btnSimuler);
         this.setHgap(10);
         this.monde.ajouterObservateur(this);
     }
@@ -59,36 +59,36 @@ public class VueOutils extends TilePane implements Observateur{
     /**
      * Change l'apparence du bouton start dès que la simulation est lancé
      */
-    private void updateStartButton() {
-        Runnable commande = new Runnable() {
-            @Override
-            public void run() {
-                if(!monde.isRunning()) {
-                    Image imageStart = new Image(getClass().getResourceAsStream("/images/buttonStart.png"), 40, 40, true, true);
-                    ImageView iconStart = new ImageView(imageStart) ;
-                    btnStart.setGraphic(iconStart);
-                    Tooltip tooltipStart = new Tooltip("Commence une processus ") ;
-                    btnStart.setTooltip(tooltipStart);
-                    btnStart.setOnAction(new EcouteurStartBouton(monde));
-
-
-                } else {
-                    Image imageStop = new Image(getClass().getResourceAsStream("/images/buttonStart.png"), 40, 40, true, true);
-                    ImageView iconStop = new ImageView(imageStop) ;
-                    btnStart.setGraphic(iconStop);
-                    Tooltip tooltipStart = new Tooltip("arrete une processus ") ;
-                    btnStart.setTooltip(tooltipStart);
-                    btnStart.setOnAction(new EcouteurStartBouton(monde));
-
-                }
-            }
-        };
-        if(Platform.isFxApplicationThread()){
-            commande.run();
-        }else {
-            Platform.runLater(commande);
-        }
-    }
+//    private void updateStartButton() {
+//        Runnable commande = new Runnable() {
+//            @Override
+//            public void run() {
+//                if(!monde.isRunning()) {
+//                    Image imageStart = new Image(getClass().getResourceAsStream("/images/buttonStart.png"), 40, 40, true, true);
+//                    ImageView iconStart = new ImageView(imageStart) ;
+//                    btnStart.setGraphic(iconStart);
+//                    Tooltip tooltipStart = new Tooltip("Commence une processus ") ;
+//                    btnStart.setTooltip(tooltipStart);
+//                    btnStart.setOnAction(new EcouteurStartBouton(monde));
+//
+//
+//                } else {
+//                    Image imageStop = new Image(getClass().getResourceAsStream("/images/buttonStart.png"), 40, 40, true, true);
+//                    ImageView iconStop = new ImageView(imageStop) ;
+//                    btnStart.setGraphic(iconStop);
+//                    Tooltip tooltipStart = new Tooltip("arrete une processus ") ;
+//                    btnStart.setTooltip(tooltipStart);
+//                    btnStart.setOnAction(new EcouteurStartBouton(monde));
+//
+//                }
+//            }
+//        };
+//        if(Platform.isFxApplicationThread()){
+//            commande.run();
+//        }else {
+//            Platform.runLater(commande);
+//        }
+//    }
     @Override
     public void reagir() {
 

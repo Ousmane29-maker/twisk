@@ -1,5 +1,6 @@
 package twisk.vues;
 
+import javafx.application.Platform;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.Pane;
@@ -34,38 +35,52 @@ public class VueMondeIG extends Pane implements Observateur {
     }
     @Override
     public void reagir() {
-        this.getChildren().clear(); // suppression des anciens composants, avant de le refaire
-        //ajouts des arcs
-        Iterator<ArcIG> iterator = monde.iteratorArc();
-        while(iterator.hasNext()){
-            ArcIG arcIG = iterator.next();
-            VueArcIG vueArc;
-            if(arcIG.estUneCourbe()){
-                vueArc = new VueCourbeIG(monde, (CourbeIG) arcIG);
-            }else{
-                vueArc = new VueLigneDroiteIG(monde, (LigneDroiteIG) arcIG);
-            }
-            this.getChildren().add(vueArc);
-        }
+        Pane panneau = this ;
+        Runnable command = new Runnable() {
+            @Override
+            public void run() {
+                panneau.getChildren().clear(); // suppression des anciens composants, avant de le refaire
+                //ajouts des arcs
+                Iterator<ArcIG> iterator = monde.iteratorArc();
+                while (iterator.hasNext()) {
+                    ArcIG arcIG = iterator.next();
+                    VueArcIG vueArc;
+                    if (arcIG.estUneCourbe()) {
+                        vueArc = new VueCourbeIG(monde, (CourbeIG) arcIG);
+                    } else {
+                        vueArc = new VueLigneDroiteIG(monde, (LigneDroiteIG) arcIG);
+                    }
+                    panneau.getChildren().add(vueArc);
+                }
 
-        //ajouts des etapes et points de controles
-        for(EtapeIG etape : monde){
-            // ajout de l'etape en premier
-            if(etape.estUneActivite()){
-                VueActiviteIG vueActiviteIG = new VueActiviteIG(monde, etape);
-                vueActiviteIG.relocate(etape.getPosX(), etape.getPosY());
-                this.getChildren().add(vueActiviteIG);
-            }else{
-                // Guichet...
-                VueGuichetIG vueGuichetIG = new VueGuichetIG(monde, etape);
-                vueGuichetIG.relocate(etape.getPosX(), etape.getPosY());
-                this.getChildren().add(vueGuichetIG);
-            }
+                //ajouts des etapes et points de controles
+                for (EtapeIG etape : monde) {
+                    // ajout de l'etape en premier
+                    if (etape.estUneActivite()) {
+                        VueActiviteIG vueActiviteIG = new VueActiviteIG(monde, etape);
+                        vueActiviteIG.relocate(etape.getPosX(), etape.getPosY());
+                        panneau.getChildren().add(vueActiviteIG);
+                    } else {
+                        // Guichet...
+                        VueGuichetIG vueGuichetIG = new VueGuichetIG(monde, etape);
+                        vueGuichetIG.relocate(etape.getPosX(), etape.getPosY());
+                        panneau.getChildren().add(vueGuichetIG);
+                    }
 
-            for(PointDeControleIG pdc : etape){
-                VuePointDeControleIG vuePdc = new VuePointDeControleIG(monde, pdc);
-                this.getChildren().add(vuePdc);
+                    for (PointDeControleIG pdc : etape) {
+                        VuePointDeControleIG vuePdc = new VuePointDeControleIG(monde, pdc);
+                        panneau.getChildren().add(vuePdc);
+                    }
+
+
+                }
             }
+        };
+        if(Platform.isFxApplicationThread()){
+            command.run();
+        }else{
+            Platform.runLater(command);
         }
     }
+
 }

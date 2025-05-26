@@ -25,7 +25,7 @@ public class ThreadsManager {
      * Appel de la fonction permet de démarrer les threads en utilisant start()
      * @param task type : Task.
      */
-    public void lancer(Runnable task){
+    public void lancer(Task task){
         Thread th = new Thread(task);
         this.files.add(th);
         th.start();

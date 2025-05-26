@@ -3,11 +3,13 @@ package twisk.vues;
 import javafx.geometry.Pos;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import twisk.mondeIG.ClientIG;
 import twisk.mondeIG.EtapeIG;
 import twisk.mondeIG.MondeIG;
 import twisk.mondeIG.TailleComposants;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class VueGuichetIG extends VueEtapeIG{
     private HBox zoneClientsGuichet;
@@ -38,7 +40,17 @@ public class VueGuichetIG extends VueEtapeIG{
             // faire en sorte que les Hbox prennent tous la place disponible
             hBox.setPrefWidth(0);
             HBox.setHgrow(hBox, Priority.ALWAYS);
+            hBox.setAlignment(Pos.CENTER); // centrer le client
             cases.add(hBox);
+        }
+        Iterator<ClientIG> it = etape.iteratorClient();
+        while(it.hasNext()){
+            ClientIG client = it.next() ;
+            VueClientIG vueClient = new VueClientIG(client);
+            int rang = client.getRangClient();
+            if (rang >= 0 && rang < cases.size()) {
+                cases.get(cases.size() - rang).getChildren().add(vueClient);
+            }
         }
 
         zoneClientsGuichet.getChildren().addAll(cases);

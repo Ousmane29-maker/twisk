@@ -1,8 +1,6 @@
 
 package twisk.mondeIG;
 
-import twisk.monde.Etape;
-
 public class ClientIG {
     private EtapeIG etapeIG;
     private int noClient;
@@ -36,5 +34,14 @@ public class ClientIG {
 
     public void setEtapeIG(EtapeIG etapeIG) {
         this.etapeIG = etapeIG;
+    }
+
+    @Override
+    public String toString() {
+        return "ClientIG{" +
+                "etapeIG=" + etapeIG +
+                ", noClient=" + noClient +
+                ", rangClient=" + rangClient +
+                '}';
     }
 }

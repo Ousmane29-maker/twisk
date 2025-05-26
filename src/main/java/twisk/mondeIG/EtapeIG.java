@@ -43,6 +43,8 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         this.accessible = 0 ;
         this.coAccessible = 0 ;
 
+        clientIGs = new ArrayList<>();
+
     }
     protected void initialiserPointsDeControles() {
         pointDeControles.add(new PointDeControleIG(posX + largeur, posY + hauteur / 2, this)); // droite
@@ -190,14 +192,17 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         return false ;
     }
 
-    public void nettoie(){
 
+    public void nettoyerClients(){
         this.clientIGs.clear();
-
     }
 
-    public void ajouterClientIG(ClientIG clientIG){
+    public void ajouterClients(ClientIG clientIG){
         this.clientIGs.add(clientIG);
+    }
+
+    public Iterator<ClientIG> iteratorClient() {
+        return clientIGs.iterator();
     }
 
 
