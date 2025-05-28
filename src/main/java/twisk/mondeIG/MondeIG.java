@@ -5,10 +5,12 @@ import twisk.exceptions.ArcSameStepException;
 import twisk.exceptions.TempsException;
 import twisk.exceptions.TwiskException;
 import twisk.outils.FabriqueIdentifiant;
+import twisk.outils.ThreadsManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Random;
 
 public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
     private HashMap<String, EtapeIG> etapes;
@@ -463,8 +465,6 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         for (ClientIG client : cIG) {
             EtapeIG etape = client.getEtapeIG();
             etape.ajouterClients(client);
-            System.out.println("Client ajouté à " + etape.getNom());
-
         }
         notifierObservateurs();
     }
@@ -479,4 +479,12 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         this.notifierObservateurs();
     }
 
+    public void areterSimulation() {
+        setRunning(false);
+        for (EtapeIG etape : etapes.values()) {
+            etape.nettoyerClients();
+        }
+        ThreadsManager.getInstance().detruireTout();
+        notifierObservateurs();
+    }
 }

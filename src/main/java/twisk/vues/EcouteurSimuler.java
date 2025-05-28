@@ -17,21 +17,25 @@ public class EcouteurSimuler implements EventHandler<ActionEvent> {
 
     @Override
     public void handle(ActionEvent actionEvent) {
-        Task<Void> task = new Task<Void>() {
-            @Override
-            protected Void call() throws Exception {
-                SimulationIG simulationIG = new SimulationIG(mondeIG);
-                try {
-                    simulationIG.simuler();
-                } catch (MondeException e) {
-                    javafx.application.Platform.runLater(() ->
-                            AlerteOutils.afficherAlerte("Monde Invalide", e.getMessage())
-                    );
+        if (mondeIG.isRunning()) {
+            mondeIG.areterSimulation() ;
+        } else {
+            Task<Void> task = new Task<Void>() {
+                @Override
+                protected Void call() throws Exception {
+                    SimulationIG simulationIG = new SimulationIG(mondeIG);
+                    try {
+                        simulationIG.simuler();
+                    } catch (MondeException e) {
+                        javafx.application.Platform.runLater(() ->
+                                AlerteOutils.afficherAlerte("Monde Invalide", e.getMessage())
+                        );
+                    }
+                    return null;
                 }
-                return null;
-            }
-        };
-        ThreadsManager.getInstance().lancer(task);
+            };
+            ThreadsManager.getInstance().lancer(task);
+        }
     }
 }
 

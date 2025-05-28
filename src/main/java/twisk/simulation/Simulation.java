@@ -88,42 +88,33 @@ public class Simulation extends SujetObserve implements Iterable<Client>{
             int[] positions = this.ou_sont_les_clients(monde.nbEtapes(), getNbClients());
             for (Etape etape : monde) {
                 int numEtape = etape.getNumEtape();
-                int nbClientActuel  = positions[numEtape * (getNbClients() + 1)];
-                System.out.print("étape " + numEtape + " ("+ etape.getNom() + ") - " + nbClientActuel  + " client" + (nbClientActuel  > 1 ? "s : " : " : "));
-                for (int i = 1; i <= nbClientActuel ; i++) {
-                    int pidClientActuel = positions[numEtape * (getNbClients() + 1) + i] ;
+                int nbClientActuel = positions[numEtape * (getNbClients() + 1)];
+                System.out.print("étape " + numEtape + " (" + etape.getNom() + ") - " + nbClientActuel + " client" + (nbClientActuel > 1 ? "s : " : " : "));
+                for (int i = 1; i <= nbClientActuel; i++) {
+                    int pidClientActuel = positions[numEtape * (getNbClients() + 1) + i];
                     gestionnaireClients.allerA(pidClientActuel, etape, i - 1); // deplacer le client
                     System.out.print(pidClientActuel);
-                    if (i < nbClientActuel ) {
+                    if (i < nbClientActuel) {
                         System.out.print(", ");
                     }
                 }
                 System.out.println();
-                if(numEtape == 1 && nbClientActuel  == getNbClients()){ // Condition d'arrêt : Tous les clients sont à l'étape 1 (sortie)
-                    stop = true ;
+                if (numEtape == 1 && nbClientActuel == getNbClients()) { // Condition d'arrêt : Tous les clients sont à l'étape 1 (sortie)
+                    stop = true;
                 }
             }
             this.notifierObservateurs();
             try {
-                Thread.sleep(500);
+                Thread.sleep(1000);
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                Thread.currentThread().interrupt();
+
             }
 
-//            try {
-////                kitC.destructionC(getgestClientArray());
-////
-//
-//            } catch (InterruptedException e) {
-////                kitC.destructionC(getgestClientArray());
-////
-//                e.printStackTrace();
-//            }
         }
-
         this.nettoyage();
-//        this.gestionnaireClients.nettoyer();
-//        ThreadsManager.getInstance().detruireTout();
+        this.gestionnaireClients.nettoyer();
+        ThreadsManager.getInstance().detruireTout();
 
     }
 
@@ -138,6 +129,7 @@ public class Simulation extends SujetObserve implements Iterable<Client>{
     public Iterator<Client> iterator() {
         return this.gestionnaireClients.iterator();
     }
+
 
 
 }

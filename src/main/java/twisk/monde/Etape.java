@@ -36,6 +36,7 @@ public abstract class Etape implements Iterable<Etape> {
         this.gestionnaireEtapes = new GestionnaireEtapes();
         this.numEtape = FabriqueNumero.getInstance().getNumeroEtape();
 
+
     }
 
     /**

@@ -32,8 +32,8 @@ public class MainTwisk extends Application {
     }
 
         public static void main(String[] args) {
-            launch(args);
-            // Lancer l'application
+            launch(args); // Lancer l'application
+
         }
 
 

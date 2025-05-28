@@ -49,7 +49,7 @@ public class VueGuichetIG extends VueEtapeIG{
             VueClientIG vueClient = new VueClientIG(client);
             int rang = client.getRangClient();
             if (rang >= 0 && rang < cases.size()) {
-                cases.get(cases.size() - rang).getChildren().add(vueClient);
+                cases.get(cases.size() - rang - 1).getChildren().add(vueClient);
             }
         }
 

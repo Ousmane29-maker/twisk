@@ -11,7 +11,7 @@ import java.util.Random;
 public class VueClientIG extends Circle {
 
     public VueClientIG(ClientIG clientIG) {
-        super(10); // rayon du cercle (peut être ajusté)
+        super(7); // rayon du cercle (peut être ajusté)
 
         // Couleur unique basée sur le numéro du client
         this.setFill(getCouleurDepuisNumero(clientIG.getNoClient()));
