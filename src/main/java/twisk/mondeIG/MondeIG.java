@@ -7,10 +7,7 @@ import twisk.exceptions.TwiskException;
 import twisk.outils.FabriqueIdentifiant;
 import twisk.outils.ThreadsManager;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Random;
+import java.util.*;
 
 public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
     private HashMap<String, EtapeIG> etapes;
@@ -79,31 +76,39 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         notifierObservateurs();
     }
 
+
     public void ajouter(PointDeControleIG pt1, PointDeControleIG pt2, double... coords) throws TwiskException {
         assert(pt1 != null && pt2 != null) : "Les PointDeControleIGs ne doivent pas être nuls";
 
         if (pt1.equals(pt2) || pt1.getEtape().equals(pt2.getEtape())) {
             throw new ArcSameStepException(); // Impossible de relier une étape à elle-même
         }
+
         if (arcExiste(pt1, pt2)) {
             throw new ArcAlreadyExistsException(); // L'arc existe déjà
         }
 
-        // Si on a exactement 4 coordonnées supplémentaires → courbe
+        EtapeIG etapeDepart = pt1.getEtape();
+        EtapeIG etapeFinale = pt2.getEtape();
+
+        // Vérification de circuit
+        if (estAccessibleDepuis(etapeDepart, etapeFinale)) {
+            throw new TwiskException("interdit: un circuit est deja detecte!");
+        }
+
+        // Création de l'arc
         if (coords.length == 4) {
             arcs.add(new CourbeIG(pt1, pt2, (int) coords[0], (int) coords[1], (int) coords[2], (int) coords[3]));
-        }
-        else {
+        } else {
             arcs.add(new LigneDroiteIG(pt1, pt2));
         }
 
-        EtapeIG etapeDepart = pt1.getEtape();
-        EtapeIG etapeFinale = pt2.getEtape();
         etapeDepart.ajouterSuccesseur(etapeFinale);
         etapeFinale.ajouterPredecesseur(etapeDepart);
-
         notifierObservateurs();
     }
+
+
 
     private boolean arcExiste(PointDeControleIG pt1, PointDeControleIG pt2) {
         Iterator<ArcIG> it = iteratorArc() ;
@@ -487,4 +492,31 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         ThreadsManager.getInstance().detruireTout();
         notifierObservateurs();
     }
+
+    public boolean estAccessibleDepuis(EtapeIG candidat, EtapeIG racine) {
+        HashSet<EtapeIG> visites = new HashSet<>();
+        return dfs(racine, candidat, visites);
+    }
+
+    private boolean dfs(EtapeIG courant, EtapeIG cible, HashSet<EtapeIG> visites) {
+        if (courant.equals(cible)) {
+            return true;
+        }
+        visites.add(courant);
+        Iterator<EtapeIG> it = courant.iteratorSuccesseur();
+        while (it.hasNext()) {
+            EtapeIG succ = it.next();
+            if (!visites.contains(succ)) {
+                if (dfs(succ, cible, visites)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public ArrayList<ArcIG> getArcs(){
+        return this.arcs;
+    }
+
 }

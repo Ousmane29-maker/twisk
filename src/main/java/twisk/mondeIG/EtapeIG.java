@@ -20,8 +20,10 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
     protected ArrayList<EtapeIG> predecesseurs ;
     protected int accessible ;
     protected int coAccessible;
-
     protected ArrayList<ClientIG> clientIGs;
+
+    private boolean sensCirculation;
+
 
     Random random = new Random();
 
@@ -44,6 +46,7 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         this.coAccessible = 0 ;
 
         clientIGs = new ArrayList<>();
+        this.sensCirculation=false;
 
     }
     protected void initialiserPointsDeControles() {
@@ -199,6 +202,15 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
 
     public void ajouterClients(ClientIG clientIG){
         this.clientIGs.add(clientIG);
+    }
+
+    public boolean getSensCirculation() {
+        return sensCirculation;
+    }
+
+
+    public void setSensCirculation(boolean sensCirculation) {
+        this.sensCirculation = sensCirculation;
     }
 
     public Iterator<ClientIG> iteratorClient() {
