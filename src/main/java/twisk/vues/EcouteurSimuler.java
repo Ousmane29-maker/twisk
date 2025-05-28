@@ -1,6 +1,5 @@
 package twisk.vues;
 
-import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -38,7 +37,5 @@ public class EcouteurSimuler implements EventHandler<ActionEvent> {
             ThreadsManager.getInstance().lancer(task);
         }
     }
-
-
 }
 

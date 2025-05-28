@@ -27,6 +27,8 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
 
     private int style ;
 
+
+
     private boolean isRunning;
 
     public MondeIG() {
@@ -179,7 +181,7 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         return pointCliques.size();
     }
     public double getPointCliques(int i){
-       return pointCliques.get(i);
+        return pointCliques.get(i);
     }
 
     public void selectionnerEtape(EtapeIG etapeIG){
@@ -193,7 +195,7 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
     }
 
     public boolean estEtapeSelectionnee(EtapeIG etape){
-       return etapesSelectionnees.contains(etape);
+        return etapesSelectionnees.contains(etape);
     }
 
     public void supprimerSelection() {

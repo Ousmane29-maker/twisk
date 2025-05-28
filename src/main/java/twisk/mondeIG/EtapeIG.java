@@ -44,13 +44,6 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         this.coAccessible = 0 ;
 
         clientIGs = new ArrayList<>();
-        ClientIG c1 = new ClientIG(this, 1, 1);
-        ClientIG c2 = new ClientIG(this, 2, 2);
-        ClientIG c3 = new ClientIG(this, 3, 3);
-        clientIGs.add(c1);
-        clientIGs.add(c2);
-        clientIGs.add(c3);
-        System.out.println("tester circle clients");
 
     }
     protected void initialiserPointsDeControles() {
@@ -212,9 +205,6 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         return clientIGs.iterator();
     }
 
-    public ArrayList<ClientIG> getClientIGs() {
-        return clientIGs;
-    }
 
 
 }
