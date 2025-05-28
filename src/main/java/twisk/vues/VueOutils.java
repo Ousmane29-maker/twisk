@@ -13,9 +13,6 @@ import twisk.mondeIG.SimulationIG;
 public class VueOutils extends TilePane implements Observateur{
     private Button btnAjouterActivite ;
     private Button btnAjouterGuichet ;
-
-    private Button btnStart;
-
     private Button btnSimuler ;
     private MondeIG monde ;
 
@@ -24,8 +21,6 @@ public class VueOutils extends TilePane implements Observateur{
         this.btnAjouterActivite = new Button();
         this.btnAjouterGuichet = new Button();
         this.btnSimuler = new Button() ;
-//        this.btnStart = new Button();
-//        updateStartButton();
 
         Image imageAjouterActivite = new Image(getClass().getResourceAsStream("/images/ajouterActivite.png"), 40, 40, true, true) ;
         ImageView iconAjouterActivite = new ImageView(imageAjouterActivite) ;
