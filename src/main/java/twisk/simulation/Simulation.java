@@ -108,6 +108,7 @@ public class Simulation extends SujetObserve implements Iterable<Client>{
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
+                return;
 
             }
 
