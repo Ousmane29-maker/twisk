@@ -13,9 +13,6 @@ import twisk.mondeIG.SimulationIG;
 public class VueOutils extends TilePane implements Observateur{
     private Button btnAjouterActivite ;
     private Button btnAjouterGuichet ;
-
-    private Button btnStart;
-
     private Button btnSimuler ;
     private MondeIG monde ;
 

@@ -27,8 +27,6 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
 
     private int style ;
 
-
-
     private boolean isRunning;
 
     public MondeIG() {

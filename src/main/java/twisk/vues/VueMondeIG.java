@@ -4,6 +4,8 @@ import javafx.application.Platform;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import twisk.mondeIG.*;
 
 import java.util.Iterator;
@@ -74,6 +76,53 @@ public class VueMondeIG extends Pane implements Observateur {
 
 
                 }
+
+                //ajoute des clients
+//                for (EtapeIG etape : monde) {
+//                    int baseX = etape.getPosX() + 10;
+//                    int baseY = etape.getPosY() + 50;
+//
+//                    int ecart = 20;
+//
+//                    int i = 0;
+//                    for (ClientIG client : etape.getClientIGs()) {
+//                        Circle cercle = new Circle(6);
+//                        cercle.setFill(Color.DODGERBLUE);
+//                        cercle.setStroke(Color.BLACK);
+//                        cercle.setStrokeWidth(1);
+//
+//                        int x = baseX + i * ecart;
+//                        int y = baseY;
+//
+//                        cercle.setCenterX(x);
+//                        cercle.setCenterY(y);
+//                        panneau.getChildren().add(cercle);
+//
+//                        System.out.println("🔵 Client " + client.getNoClient() + " à l'étape " + etape.getNom() + " position: (" + x + "," + y + ")");
+//
+//                        i++;
+//                    }
+//                }
+
+                for (EtapeIG etape : monde) {
+                    for (ClientIG client : etape.getClientIGs()) {
+                        Circle c = new Circle(10);
+                        c.setFill(Color.BLUE);
+                        c.setStroke(Color.BLACK);
+
+                        double x = etape.getPosX() + 20 + client.getRangClient() * 20;
+                        double y = etape.getPosY() + etape.getHauteur() + 10;
+
+                        c.setCenterX(x);
+                        c.setCenterY(y);
+
+                        panneau.getChildren().add(c);
+
+//                        System.out.println(" Client " + client.getNoClient() + " à (" + x + "," + y + ")");
+                    }
+                }
+
+
             }
         };
         if(Platform.isFxApplicationThread()){
