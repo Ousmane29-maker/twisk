@@ -7,7 +7,7 @@ public class PointDeControleIG {
     private int PosCentreY;
 
     private String id;
-    private EtapeIG etape;
+    private transient EtapeIG etape;
 
 
     public PointDeControleIG(int posCentreX, int posCentreY, EtapeIG etape) {
@@ -46,5 +46,21 @@ public class PointDeControleIG {
                 ", id='" + id + '\'' +
                 ", etape=" + etape +
                 '}';
+    }
+
+    public void setPosCentreX(int posCentreX) {
+        PosCentreX = posCentreX;
+    }
+
+    public void setPosCentreY(int posCentreY) {
+        PosCentreY = posCentreY;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setEtape(EtapeIG etape) {
+        this.etape = etape;
     }
 }

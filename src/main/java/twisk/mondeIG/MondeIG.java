@@ -18,15 +18,17 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
 
     private ArrayList<EtapeIG> etapesSelectionnees ;
 
-    private ArrayList<ArcIG> arcsSelectionnes ;
+    private  ArrayList<ArcIG> arcsSelectionnes ;
 
     private PointDeControleIG pdcDepart; // pour creer un arc avec DnD
 
     private int style ;
 
-
-
     private boolean isRunning;
+
+    private boolean isCharge;
+
+    private String nom;
 
     public MondeIG() {
         this.etapes = new HashMap<>();
@@ -37,6 +39,8 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         style = 0;
         this.ajouter("Activité"); // Par defaut le monde contient une activite.
         this.isRunning=false;
+        this.isCharge=false;
+        this.nom = null;
     }
 
 
@@ -519,4 +523,57 @@ public class MondeIG extends SujetObserve implements Iterable<EtapeIG>{
         return this.arcs;
     }
 
+
+
+    public HashMap<String, EtapeIG> getEtapes() {
+        return etapes;
+    }
+
+    public void setEtapes(HashMap<String, EtapeIG> etapes) {
+        this.etapes = etapes;
+    }
+
+    public void setArcs(ArrayList<ArcIG> arcs) {
+        this.arcs = arcs;
+    }
+
+    public ArrayList<Double> getPointCliques() {
+        return pointCliques;
+    }
+
+    public void setPointCliques(ArrayList<Double> pointCliques) {
+        this.pointCliques = pointCliques;
+    }
+
+    public ArrayList<EtapeIG> getEtapesSelectionnees() {
+        return etapesSelectionnees;
+    }
+
+    public void setEtapesSelectionnees(ArrayList<EtapeIG> etapesSelectionnees) {
+        this.etapesSelectionnees = etapesSelectionnees;
+    }
+
+    public ArrayList<ArcIG> getArcsSelectionnes() {
+        return arcsSelectionnes;
+    }
+
+    public void setArcsSelectionnes(ArrayList<ArcIG> arcsSelectionnes) {
+        this.arcsSelectionnes = arcsSelectionnes;
+    }
+
+    public boolean isCharge() {
+        return isCharge;
+    }
+
+    public void setCharge(boolean charge) {
+        isCharge = charge;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
 }

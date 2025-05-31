@@ -33,6 +33,22 @@ public class CourbeIG extends ArcIG{
         return controleY2;
     }
 
+    public void setControleX1(int controleX1) {
+        this.controleX1 = controleX1;
+    }
+
+    public void setControleY1(int controleY1) {
+        this.controleY1 = controleY1;
+    }
+
+    public void setControleX2(int controleX2) {
+        this.controleX2 = controleX2;
+    }
+
+    public void setControleY2(int controleY2) {
+        this.controleY2 = controleY2;
+    }
+
     @Override
     public String toString() {
         return "CourbeIG{" +

@@ -3,7 +3,8 @@ import javafx.animation.PauseTransition;
 import javafx.scene.control.Alert;
 import javafx.util.Duration;
 
-public class TwiskException extends Exception {
+public class
+TwiskException extends Exception {
     public TwiskException(String message){
         super((message));
     }

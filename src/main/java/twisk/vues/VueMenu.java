@@ -1,13 +1,27 @@
 package twisk.vues;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import javafx.application.Platform;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.stage.FileChooser;
 import twisk.mondeIG.MondeIG;
+import twisk.outils.ChargerMondeIG;
+import twisk.outils.SaveMondeIG;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class VueMenu extends MenuBar implements Observateur{
-
+    private MondeIG mondeIGcharge;
     private MondeIG monde ;
     private MenuItem renommer ;
     private MenuItem supprimer ;
@@ -18,6 +32,10 @@ public class VueMenu extends MenuBar implements Observateur{
 
     private MenuItem configurerActivite;
     private MenuItem configurerGuichet;
+
+    private MenuItem sauvegarder;
+    private MenuItem charger;
+
     public VueMenu(MondeIG monde){
         this.monde = monde;
         MenuItem quitter =  new MenuItem("Quitter") ;
@@ -30,9 +48,32 @@ public class VueMenu extends MenuBar implements Observateur{
         renommer.setDisable(true); // par defaut
         effacer = new MenuItem("Effacer la sélection") ;
         effacer.setDisable(true);
-        Menu edition = new Menu("Édition") ;
-        edition.getItems().addAll(supprimer, renommer, effacer);
 
+        this.charger = new MenuItem("Charger MondeIG");
+        ChargerMondeIG chargerMondeIG = new ChargerMondeIG();
+        this.charger.setOnAction(e-> {
+            this.mondeIGcharge=chargerMondeIG.chargerMondeIG();
+            if(this.mondeIGcharge != null) {
+                this.monde.setCharge(true);
+                this.monde.setEtapes(mondeIGcharge.getEtapes());
+                this.monde.setArcs(this.mondeIGcharge.getArcs());
+                this.monde.setPointCliques(this.mondeIGcharge.getPointCliques());
+                this.monde.setEtapesSelectionnees(mondeIGcharge.getEtapesSelectionnees());
+                this.monde.setPdcDepart(mondeIGcharge.getPdcDepart());
+                this.monde.setRunning(mondeIGcharge.isRunning());
+                this.monde.setStyle(mondeIGcharge.getStyle());
+                this.monde.setCharge(false);
+            }else{
+                System.out.println("MONDE CHARGER NULL");
+            }
+        });
+
+        this.sauvegarder = new MenuItem("Sauvegarder MondeIG");
+        SaveMondeIG saveMondeIG = new SaveMondeIG();
+        this.sauvegarder.setOnAction(e->saveMondeIG.creerMondeJSON(this.monde));
+
+        Menu edition = new Menu("Édition") ;
+        edition.getItems().addAll(supprimer, renommer, effacer,charger,sauvegarder);
 
 
         entree = new MenuItem("Entrée");
@@ -69,6 +110,7 @@ public class VueMenu extends MenuBar implements Observateur{
         style1.setOnAction(e-> monde.setStyle(1));
         style2.setOnAction(e-> monde.setStyle(2));
         style3.setOnAction(e-> monde.setStyle(3));
+
 
         this.getMenus().addAll(fichier, edition, menuMonde, parametre, style) ;
 

@@ -16,8 +16,8 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
     protected boolean entree = false;
     protected boolean sortie =  false ;
 
-    protected ArrayList<EtapeIG> successeurs ;
-    protected ArrayList<EtapeIG> predecesseurs ;
+    protected  transient ArrayList<EtapeIG> successeurs ;
+    protected  transient ArrayList<EtapeIG> predecesseurs ;
     protected int accessible ;
     protected int coAccessible;
     protected ArrayList<ClientIG> clientIGs;
@@ -25,7 +25,7 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
     private boolean sensCirculation;
 
 
-    Random random = new Random();
+
 
     public EtapeIG(String nom, int larg, int haut) {
         this.pointDeControles = new ArrayList<>();
@@ -37,6 +37,7 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         FabriqueIdentifiant fabriqueIdentifiant = FabriqueIdentifiant.getInstance();
         this.identifiant = fabriqueIdentifiant.getIdentifiantEtape();
 
+        Random random = new Random();
         // Aleatoire
         this.posX = random.nextInt(TailleComposants.getInstance().getLargeurFenetre() - larg) ;
         this.posY = random.nextInt(TailleComposants.getInstance().getHauteurFenetre() - (haut+haut)) ;
@@ -217,6 +218,67 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
         return clientIGs.iterator();
     }
 
+    public ArrayList<PointDeControleIG> getPointDeControles() {
+        return pointDeControles;
+    }
 
+    public void setPointDeControles(ArrayList<PointDeControleIG> pointDeControles) {
+        this.pointDeControles = pointDeControles;
+    }
 
+    public void setIdentifiant(String identifiant) {
+        this.identifiant = identifiant;
+    }
+
+    public void setLargeur(int largeur) {
+        this.largeur = largeur;
+    }
+
+    public void setHauteur(int hauteur) {
+        this.hauteur = hauteur;
+    }
+
+    public boolean isEntree() {
+        return entree;
+    }
+
+    public void setEntree(boolean entree) {
+        this.entree = entree;
+    }
+
+    public boolean isSortie() {
+        return sortie;
+    }
+
+    public void setSortie(boolean sortie) {
+        this.sortie = sortie;
+    }
+
+    public ArrayList<EtapeIG> getSuccesseurs() {
+        return successeurs;
+    }
+
+    public void setSuccesseurs(ArrayList<EtapeIG> successeurs) {
+        this.successeurs = successeurs;
+    }
+
+    public ArrayList<EtapeIG> getPredecesseurs() {
+        return predecesseurs;
+    }
+
+    public void setPredecesseurs(ArrayList<EtapeIG> predecesseurs) {
+        this.predecesseurs = predecesseurs;
+    }
+
+    public ArrayList<ClientIG> getClientIGs() {
+        return clientIGs;
+    }
+
+    public void setClientIGs(ArrayList<ClientIG> clientIGs) {
+        this.clientIGs = clientIGs;
+    }
+
+    public boolean isSensCirculation() {
+        return sensCirculation;
+    }
 }

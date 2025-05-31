@@ -5,6 +5,4 @@ public class LigneDroiteIG extends ArcIG{
        super(pdc1, pdc2);
     }
 
-
-
 }
