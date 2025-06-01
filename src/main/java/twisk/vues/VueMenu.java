@@ -37,33 +37,34 @@ public class VueMenu extends MenuBar implements Observateur{
     private MenuItem configurerGuichet;
 
     private MenuItem sauvegarder;
-    private MenuItem charger;
+
+//    private MenuItem charger;
 
     public VueMenu(MondeIG monde){
         this.monde = monde;
         MenuItem quitter =  new MenuItem("Quitter") ;
         Menu fichier = new Menu("Fichier") ;
 
-        this.charger = new MenuItem("Charger MondeIG");
-        ChargerMondeIG chargerMondeIG = new ChargerMondeIG();
-        this.charger.setOnAction(e-> {
-            this.mondeIGcharge=chargerMondeIG.chargerMondeIG();
-            if(this.mondeIGcharge != null) {
-                this.monde.setCharge(true);
-                this.monde.setEtapes(mondeIGcharge.getEtapes());
-                this.monde.setArcs(this.mondeIGcharge.getArcs());
-                this.monde.setPointCliques(this.mondeIGcharge.getPointCliques());
-                this.monde.setEtapesSelectionnees(mondeIGcharge.getEtapesSelectionnees());
-                this.monde.setPdcDepart(mondeIGcharge.getPdcDepart());
-                this.monde.setRunning(mondeIGcharge.isRunning());
-                this.monde.setStyle(mondeIGcharge.getStyle());
-                this.monde.setCharge(false);
-            }
-        });
+//        this.charger = new MenuItem("Charger MondeIG");
+//        ChargerMondeIG chargerMondeIG = new ChargerMondeIG();
+//        this.charger.setOnAction(e-> {
+//            this.mondeIGcharge=chargerMondeIG.chargerMondeIG();
+//            if(this.mondeIGcharge != null) {
+//                monde.notifierObservateurs();
+//                this.monde.setCharge(true);
+//                this.monde.setEtapes(mondeIGcharge.getEtapes());
+//                this.monde.setArcs(this.mondeIGcharge.getArcs());
+//                this.monde.setPointCliques(this.mondeIGcharge.getPointCliques());
+//                this.monde.setEtapesSelectionnees(mondeIGcharge.getEtapesSelectionnees());
+//                this.monde.setPdcDepart(mondeIGcharge.getPdcDepart());
+//                this.monde.setRunning(mondeIGcharge.isRunning());
+//                this.monde.setStyle(mondeIGcharge.getStyle());
+//                this.monde.setCharge(false);
+//            }
+//        });
 
         this.sauvegarder = new MenuItem("Sauvegarder MondeIG");
         SaveMondeIG saveMondeIG = new SaveMondeIG();
-
         this.sauvegarder.setOnAction(e -> {
             FileChooser fileChooser = new FileChooser();
             fileChooser.setTitle("Enregistrer le MondeIG");
@@ -81,7 +82,7 @@ public class VueMenu extends MenuBar implements Observateur{
         });
 
 
-        fichier.getItems().addAll(charger,sauvegarder,quitter);
+        fichier.getItems().addAll(sauvegarder,quitter);
 
         supprimer =  new MenuItem("Supprimer la sélection") ;
         supprimer.setDisable(true); // par defaut
