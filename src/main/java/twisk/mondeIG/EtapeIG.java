@@ -20,7 +20,7 @@ public abstract class EtapeIG implements Iterable<PointDeControleIG> {
     protected  transient ArrayList<EtapeIG> predecesseurs ;
     protected int accessible ;
     protected int coAccessible;
-    protected ArrayList<ClientIG> clientIGs;
+    protected  ArrayList<ClientIG> clientIGs;
 
     private boolean sensCirculation;
 

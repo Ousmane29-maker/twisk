@@ -25,17 +25,12 @@ public class SaveMondeIG {
                 .setPrettyPrinting()
                 .create();
     }
-    /**
-     * Méthode pour créer le fichier JSON.
-     * @param mondeIG mondeIG.
-     */
-    public void creerMondeJSON(MondeIG mondeIG) {
-        try (FileWriter fileWriter = new FileWriter("./Sauvegarde_" + mondeIG.getNom() + ".json")) {
-            gson.toJson(mondeIG, fileWriter);
-        } catch (IOException exception) {
-            System.out.println(exception.getMessage());
-        }
+
+
+    public Gson getGson() {
+        return gson;
     }
+
 }
 
 

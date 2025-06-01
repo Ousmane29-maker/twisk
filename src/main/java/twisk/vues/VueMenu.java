@@ -11,11 +11,14 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.FileChooser;
+import twisk.mondeIG.EtapeIG;
 import twisk.mondeIG.MondeIG;
+import twisk.mondeIG.PointDeControleIG;
 import twisk.outils.ChargerMondeIG;
 import twisk.outils.SaveMondeIG;
 
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -40,14 +43,6 @@ public class VueMenu extends MenuBar implements Observateur{
         this.monde = monde;
         MenuItem quitter =  new MenuItem("Quitter") ;
         Menu fichier = new Menu("Fichier") ;
-        fichier.getItems().add(quitter);
-
-        supprimer =  new MenuItem("Supprimer la sélection") ;
-        supprimer.setDisable(true); // par defaut
-        renommer =  new MenuItem("Renommer la sélection") ;
-        renommer.setDisable(true); // par defaut
-        effacer = new MenuItem("Effacer la sélection") ;
-        effacer.setDisable(true);
 
         this.charger = new MenuItem("Charger MondeIG");
         ChargerMondeIG chargerMondeIG = new ChargerMondeIG();
@@ -63,17 +58,41 @@ public class VueMenu extends MenuBar implements Observateur{
                 this.monde.setRunning(mondeIGcharge.isRunning());
                 this.monde.setStyle(mondeIGcharge.getStyle());
                 this.monde.setCharge(false);
-            }else{
-                System.out.println("MONDE CHARGER NULL");
             }
         });
 
         this.sauvegarder = new MenuItem("Sauvegarder MondeIG");
         SaveMondeIG saveMondeIG = new SaveMondeIG();
-        this.sauvegarder.setOnAction(e->saveMondeIG.creerMondeJSON(this.monde));
+
+        this.sauvegarder.setOnAction(e -> {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Enregistrer le MondeIG");
+            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Fichier JSON", "*.json"));
+            fileChooser.setInitialFileName("Sauvegarde_" + monde.getNom() + ".json");
+
+            File file = fileChooser.showSaveDialog(null); // null si pas de fenêtre principale
+            if (file != null) {
+                try (FileWriter fileWriter = new FileWriter(file)) {
+                    saveMondeIG.getGson().toJson(this.monde, fileWriter);
+                } catch (IOException ex) {
+                    ex.printStackTrace();
+                }
+            }
+        });
+
+
+        fichier.getItems().addAll(charger,sauvegarder,quitter);
+
+        supprimer =  new MenuItem("Supprimer la sélection") ;
+        supprimer.setDisable(true); // par defaut
+        renommer =  new MenuItem("Renommer la sélection") ;
+        renommer.setDisable(true); // par defaut
+        effacer = new MenuItem("Effacer la sélection") ;
+        effacer.setDisable(true);
+
 
         Menu edition = new Menu("Édition") ;
-        edition.getItems().addAll(supprimer, renommer, effacer,charger,sauvegarder);
+        edition.getItems().addAll(supprimer, renommer, effacer);
 
 
         entree = new MenuItem("Entrée");

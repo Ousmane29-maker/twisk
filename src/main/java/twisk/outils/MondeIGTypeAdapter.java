@@ -30,7 +30,6 @@ public class MondeIGTypeAdapter implements JsonDeserializer<MondeIG>, JsonSerial
             arcsJson.add(context.serialize(arc, ArcIG.class));
         }
         jsonObject.add("arcs", arcsJson);
-
         jsonObject.add("pointCliques", context.serialize(src.getPointCliques()));
         jsonObject.add("etapesSelectionnees", context.serialize(src.getEtapesSelectionnees()));
         jsonObject.addProperty("isRunning", src.isRunning());

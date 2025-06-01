@@ -8,9 +8,6 @@ import twisk.mondeIG.EtapeIG;
 import twisk.mondeIG.GuichetIG;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Random;
-import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Class permettant d'adapter l'EtapeIG à la sauvegarde.
