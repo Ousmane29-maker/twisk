@@ -1,10 +1,10 @@
-# 🎯 Twisk - Simulateur à Événements Discrets
+# Twisk - Simulateur à Événements Discrets
 
 Application JavaFX de simulation à événements discrets permettant de modéliser et visualiser le cheminement de clients dans un système de files d'attente et d'activités.
 
 ---
 
-## 📸 Aperçu de l'Application
+## Aperçu de l'Application
 
 |                 **Intro**                 |                **Configuration**                |             **Renommage**              |
 |:-----------------------------------------:|:-----------------------------------------------:|:--------------------------------------:|
@@ -16,7 +16,7 @@ Application JavaFX de simulation à événements discrets permettant de modélis
 
 ---
 
-## 📋 Description
+## Description
 
 **Twisk** est un projet de synthèse académique développé en binôme, implémentant un simulateur à événements discrets. L'application permet de modéliser des systèmes complexes (parcs d'attractions, systèmes de transport, processus industriels) sous forme de graphes, puis de simuler le comportement de clients évoluant dans ces environnements.
 
@@ -24,9 +24,9 @@ Le projet combine **programmation Java** (interface et logique) et **programmati
 
 ---
 
-## 🎯 Fonctionnalités Principales
+## Ce que vous pouvez faire avec Twisk
 
-### 🎨 Mode Conception
+### Mode Conception
 - **Création graphique** : Ajout/suppression d'activités et de guichets par glisser-déposer
 - **Gestion des arcs** : Connexion des étapes avec courbes de Bézier et points de contrôle
 - **Paramétrage** : Configuration des temps (moyenne ± écart) pour chaque étape
@@ -34,92 +34,69 @@ Le projet combine **programmation Java** (interface et logique) et **programmati
 - **Sauvegarde/Chargement** : Persistence du monde en format JSON
 - **Renommage** : Personnalisation des noms d'étapes
 
-### 🚀 Mode Simulation
+### Mode Simulation
 - **Multi-processus** : Simulation de N clients (processus C) parcourant le monde
 - **Visualisation temps réel** : Affichage animé des clients se déplaçant
 - **Gestion des jetons** : Contrôle d'accès aux activités restreintes (guichets)
 - **Files d'attente** : Simulation réaliste des attentes devant les guichets
 - **Lois statistiques** : Temps d'activité suivant des distributions aléatoires
 
-### 🎨 Personnalisation
+### Personnalisation
 - **4 thèmes visuels** : Styles prédéfinis pour l'interface
 - **Validation en temps réel** : Alertes pour les configurations invalides
 - **Interface intuitive** : Barre d'outils avec icônes explicites
 
 ---
 
-## 🏗️ Architecture Technique
+## Architecture Technique
 
-### Composants Principaux
+Le simulateur repose sur un couplage hybride entre la JVM et un moteur de simulation natif :
 
-```
-┌─────────────────────────────────────────────┐
-│              JAVA (JavaFX)                  │
-│  ┌────────────────────────────────────┐    │
-│  │         MondeIG (UI)               │    │
-│  │  - Création graphique du graphe    │    │
-│  │  - Pattern Observer                │    │
-│  └────────────────────────────────────┘    │
-│         ▲                                    │
-│         │                                    │
-│  ┌──────▼──────────────────────────────┐    │
-│  │      Monde (Modèle)                 │    │
-│  │  - Activité, Guichet                │    │
-│  │  - Validation, Génération code C    │    │
-│  └─────────────────────────────────────┘    │
-│         │                                    │
-│         │ JNI (Java Native Interface)       │
-│         ▼                                    │
-├─────────────────────────────────────────────┤
-│              C (Simulation)                 │
-│  ┌─────────────────────────────────────┐   │
-│  │  Bibliothèque dynamique (.so/.dylib)│   │
-│  │  - Gestion multi-processus          │   │
-│  │  - Sémaphores (jetons)              │   │
-│  │  - Files d'attente                  │   │
-│  └─────────────────────────────────────┘   │
-└─────────────────────────────────────────────┘
-```
+- Couche Applicative (Java/JavaFX) : Gère l'interface utilisateur, la modélisation graphique du monde via le pattern Observer, et la génération dynamique du code source C.
+
+- Couche Native (C) : Bibliothèque dynamique chargée à l'exécution assurant la simulation multi-processus, la gestion des sémaphores pour les jetons et le contrôle des files d'attente.
+
+- Interface de Communication : Utilisation de JNI (Java Native Interface) pour assurer le transfert bidirectionnel des données entre le modèle Java et le moteur C.
 
 ### Packages
 
-#### 📦 `twisk.monde`
+#### `twisk.monde`
 - **Etape** : Classe abstraite (Activité, Guichet, SasEntree, SasSortie)
 - **Monde** : Gestionnaire du graphe, génération du code C
 - **GestionnaireEtapes** : Singleton pour la numérotation des étapes
 
-#### 🎨 `twisk.mondeIG`
+#### `twisk.mondeIG`
 - **MondeIG** : Modèle graphique du monde (pattern Observer)
 - **EtapeIG** : Représentation visuelle des étapes
 - **ArcIG** : Courbes de Bézier avec points de contrôle
 - **SimulationIG** : Gestion de la simulation graphique
 - **ClientIG** : Visualisation des clients en mouvement
 
-#### 🖥️ `twisk.vues`
+#### `twisk.vues`
 - **VueMondeIG** : Vue principale de l'application
 - **VueEtapeIG** : Rendu graphique des étapes
 - **VueArcIG** : Rendu des arcs et courbes
 - **VueMenu** : Barre de menus (Fichier, Édition, Monde, Paramètres, Style)
 - **Écouteurs** : Gestion des événements (clics, drag & drop)
 
-#### ⚙️ `twisk.simulation`
+#### `twisk.simulation`
 - **Simulation** : Interface JNI avec le code C
 - **Client** : Représentation Java d'un processus client
 - **GestionnaireClients** : Suivi de l'état des clients
 
-#### 🛠️ `twisk.outils`
+#### `twisk.outils`
 - **KitC** : Compilation et chargement dynamique du code C
 - **FabriqueNumero** : Singleton pour génération d'identifiants
 - **SaveMondeIG / ChargerMondeIG** : Sérialisation JSON
 - **ThreadsManager** : Gestion du thread de simulation
 
-#### ⚠️ `twisk.exceptions`
+#### `twisk.exceptions`
 - **TwiskException** : Hiérarchie d'exceptions personnalisées
 - **MondeException**, **ArcException**, **TempsException**
 
 ---
 
-## 🛠️ Stack Technique
+## Stack Technique
 
 | Composant | Technologie |
 |-----------|-------------|
@@ -135,42 +112,7 @@ Le projet combine **programmation Java** (interface et logique) et **programmati
 
 ---
 
-## 📂 Structure du Projet
-
-```
-twisk/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── twisk/
-│   │   │       ├── monde/           # Modèle métier (Activité, Guichet, Monde)
-│   │   │       ├── mondeIG/         # Modèle graphique (UI)
-│   │   │       ├── vues/            # Vues JavaFX et écouteurs
-│   │   │       ├── simulation/      # Interface JNI et gestion clients
-│   │   │       ├── outils/          # Utilitaires (KitC, Factories, JSON)
-│   │   │       ├── exceptions/      # Exceptions personnalisées
-│   │   │       ├── MainTwisk.java   # Point d'entrée
-│   │   │       └── ClientTwisk.java # Client de test
-│   │   ├── c/                       # Code C de test (prototypes)
-│   │   └── ressources/
-│   │       ├── codeC/
-│   │       │   ├── Linux/           # Bibliothèque native Linux
-│   │       │   └── Mac_OS/          # Bibliothèque native macOS
-│   │       ├── css/
-│   │       │   └── styles.css       # Styles de l'interface
-│   │       ├── images/              # Icônes de l'interface
-│   │       └── META-INF/
-│   └── test/
-│       └── java/                    # Tests JUnit
-├── screenshots/                     # Captures d'écran
-├── javadoc/                         # Documentation générée
-├── README.md
-└── .gitignore
-```
-
----
-
-## 🚀 Installation & Lancement
+## Installation & Lancement
 
 ### Prérequis
 
@@ -195,7 +137,7 @@ javac -d out --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls
 
 ```bash
 # Avec IntelliJ IDEA
-Run → Run 'MainTwisk'
+Run -> Run 'MainTwisk'
 
 # En ligne de commande
 java --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls,javafx.fxml -cp out twisk.MainTwisk
@@ -203,7 +145,7 @@ java --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls,javafx.
 
 ---
 
-## 💡 Utilisation
+## Utilisation
 
 ### Création d'un Monde
 
@@ -233,7 +175,7 @@ java --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls,javafx.
 
 ---
 
-## 🔧 Fonctionnalités Techniques Avancées
+##  Fonctionnalités Techniques Avancées
 
 ### Communication Java-C via JNI
 
@@ -280,7 +222,7 @@ public class MondeIG extends SujetObserve {
 
 ---
 
-## 🧪 Tests
+## Tests
 
 Le projet inclut des tests JUnit complets :
 
@@ -299,15 +241,15 @@ src/test/java/
 ```
 
 Tests couverts :
-- ✅ Validation de la structure du graphe
-- ✅ Génération du code C
-- ✅ Gestion des identifiants uniques
-- ✅ Chargement/sauvegarde JSON
-- ✅ Logique de simulation
+-  Validation de la structure du graphe
+-  Génération du code C
+-  Gestion des identifiants uniques
+-  Chargement/sauvegarde JSON
+-  Logique de simulation
 
 ---
 
-## 🎓 Concepts Pédagogiques
+## Ce que j’ai appris en faisant ce projet
 
 ### Programmation Multi-langage
 - **Java** : Interface, logique métier, sérialisation
@@ -331,7 +273,7 @@ Tests couverts :
 
 ---
 
-## 👥 Équipe de Développement
+## Équipe de Développement
 
 **Binôme :**
 - **Ousmane DIA**
@@ -339,13 +281,12 @@ Tests couverts :
 
 **Encadrement :**
 - Julien Provillard
-- Brigitte Wrobel-Dautcourt
 
 **Contexte :** Projet de Synthèse L2 Informatique — Université de Lorraine (2025)
 
 ---
 
-## 📄 Licence
+##  Licence
 
 Projet académique — Usage éducatif uniquement.
 
